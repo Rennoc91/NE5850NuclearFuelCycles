@@ -1,0 +1,1171 @@
+%%%%%
+%@TheDoctorRAB
+%%%%%
+%
+%%%%%
+%standard report format for journal papers
+%%%%%
+%
+%%%%%
+%PDF tagging accessible file
+%compile with pdflatex
+%run $show-pdf-tags --xml filename.pdf
+%%%%%
+%
+%%%%%
+%REFERENCES
+%neup.bst - numbered citations in order of appearance, short author list with et al in reference section
+%nsf.bst - numbered citations in order of appearance, full author list in references section
+%standard.bst - citations with author last name with et al for more than 2 authors; full author list in references section
+%ans.bst is for ANS only. 
+%
+%author = {Lastname, Firstname and Lastname, Firstname and Lastname, Firstname} for all bst formats
+%bst renders the author list itself
+%
+%author = {{Nuclear Regulatory Commission}} if the author is an organization, institution, etc., and not people
+%
+%title = {{}} for all
+%
+%for all - use \citep{-} - [1] or (Borrelli, 2021) in the text
+%standard.bst \cite{-} - Borrelli (2021) in the text
+%standard.bst lists references alphabetically
+%the rest list numerically
+%%%%%
+
+
+%%%%% enable tagging for accessibility
+\DocumentMetadata{
+    tagging=on,
+    check-tagging-status,
+    pdfversion=2.0,
+    pdfstandard=ua-2,
+    lang=en-US,
+    debug={log=all},
+    testphase={latest,tagpdf},
+    tagging-setup={math/setup={mathml-AF,mathml-SE}}
+}
+\tagpdfsetup{math/alt/use}
+%%%%%
+
+
+%%%%% general 
+\documentclass[11pt,a4paper]{article}
+\usepackage[lmargin=1in,rmargin=1in,tmargin=1in,bmargin=1in]{geometry}
+\usepackage[pagewise]{lineno} %linenumbering restarts each page
+%\usepackage[running]{lineno} %linenumbering continuous
+\usepackage{mmap} %helps make pdfs copy and paste
+\usepackage{setspace}
+\usepackage{ulem} %strikethrough - do not \sout{\cite{}}
+\usepackage[pdftex,dvipsnames]{xcolor,colortbl} %change font color
+\usepackage{graphicx}
+\usepackage{tablefootnote}
+\usepackage{footnotehyper}
+\usepackage{float}
+%\usepackage{mypythonhighlight,verbatim}
+%\usepackage{subfig}
+\usepackage[yyyymmdd]{datetime} %date format
+\renewcommand{\dateseparator}{.}
+%\graphicspath{{$TEXIMG/}} %path to graphics
+\setcounter{secnumdepth}{5} %set subsection to nth level
+\usepackage{needspace}
+\usepackage[stable,hang,flushmargin]{footmisc} %footnotes in section titles and no indent; standard.bst
+\usepackage[inline]{enumitem} %https://www.tug.org/texlive//Contents/live/texmf-dist/doc/latex-dev/latex-lab/latex-lab-enumitem.pdf
+\usepackage{boldline}
+\usepackage{makecell}
+\usepackage{booktabs}
+\usepackage{amssymb}
+\usepackage{gensymb}
+\usepackage{amsmath,nicefrac}
+\usepackage{physics}
+\usepackage{lscape}
+\usepackage{array}
+\usepackage{chngcntr}
+\usepackage{sectsty}
+\usepackage{textcomp}
+\usepackage{lastpage}
+\usepackage{xargs} %for \newcommandx
+\usepackage[colorinlistoftodos,prependcaption,textsize=tiny]{todonotes} %makes colored boxes for commenting
+\usepackage{soul}
+\usepackage{color}
+\usepackage{marginnote}
+\usepackage[figure,table]{totalcount}
+\usepackage{parskip}
+%%%%%
+
+
+%%%%% links and tags
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=blue,
+    pdftitle={Homework},
+    pdfauthor={R. A. Borrelli},
+    pdfkeywords={homework},
+    pdflanguage={en-US},
+    pdfsubject={homework},
+    pdfdisplaydoctitle=true 
+} 
+\usepackage[capitalise]{cleveref} %must be loaded after hyperref
+%%%%%
+
+
+%%%%% tikz
+\usepackage{pgf}
+\usepackage{tikz} % required for drawing custom shapes
+\usetikzlibrary{shapes,arrows,automata,trees}
+%%%%%
+
+
+%%%%% fonts
+\usepackage{times}
+%arial - uncomment next two lines
+%\usepackage{helvet}
+%\renewcommand{\familydefault}{\sfdefault}
+%%%%%
+
+
+%%%%% references
+%\usepackage[round,semicolon]{natbib} %for (Borrelli 2021; Clooney 2019) - standard.bst 
+\usepackage[numbers,sort&compress]{natbib} %for [1-3] - nsf.bst, neup.bst
+\setlength{\bibsep}{7pt} %sets space between references
+%\renewcommand{\bibsection}{} %suppresses large 'references' heading
+%\renewcommand\bibpreamble{\vspace{\baselineskip}} %sets spacing after heading if not using default references heading
+%%%%%
+
+
+%%%%% tables and figures
+\usepackage{longtable} %need to put label at top under caption then \\ - use spacing
+\usepackage{tablefootnote}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{tabto} %general tabbed spacing
+\usepackage{pdfpages}
+\usepackage{wrapfig} %wraps figures around text
+\setlength{\intextsep}{0.00mm}
+\setlength{\columnsep}{1.00mm}
+\usepackage[singlelinecheck=false,labelfont=bf]{caption}
+\usepackage{subcaption}
+\captionsetup[table]{justification=centering,skip=5pt,labelformat={default},labelsep=period,name={Table}} %sets a space after table caption
+\captionsetup[figure]{justification=justified,skip=5pt,labelformat={default},labelsep=period,name={Figure}} %sets space above caption, 'figure' format
+\captionsetup[wrapfigure]{justification=centering,aboveskip=0pt,belowskip=0pt,labelformat={default},labelsep=period,name={Fig.}} %sets space above caption, 'figure' format
+\captionsetup[wraptable]{justification=centering,aboveskip=0pt,belowskip=0pt,labelformat={default},labelsep=period,name={Table}} %sets space above caption, 'figure' format
+%%%%%
+
+
+%%%%% watermark
+%\usepackage[firstpage,vpos=0.63\paperheight]{draftwatermark}
+%\SetWatermarkText{\shortstack{DRAFT\\do not distribute}}
+%\SetWatermarkScale{0.20}
+%%%%%
+
+
+%%%%% cross referencing files
+%\usepackage{xr} %for revisions - will cross reference from one file to here
+%\externaldocument{/path/to/auxfilename} %aux file needed
+%%%%%
+
+
+%%%%% toc and glossaries
+\usepackage[toc,title]{appendix}
+\usepackage[acronym,nomain,nonumberlist]{glossaries}
+\makenoidxglossaries
+%do not load titlesec,titletoc
+%%%%%
+
+
+%%%%% editing
+\newcommand{\edit}[1]{\textcolor{blue}{#1}} %shortcut for changing font color on revised text
+\newcommand{\fn}[1]{\footnote{#1}} %shortcut for footnote tag
+\newcommand*\sq{\mathbin{\vcenter{\hbox{\rule{.3ex}{.3ex}}}}} %makes a small square as a separator $\sq$
+%\newcommand{\sk}[1]{\sout{#1}} %shortcut for default strikethrough - do not sk through citep
+\newcommand\sk{\bgroup\markoverwith{\textcolor{red}{\rule[0.5ex]{1pt}{1pt}}}\ULon} %strikethrough with red line; not in \section{}
+%\st{} does strikethrough using soul package but does not like acronyms
+\newcommand{\blucell}{\cellcolor{aliceblue}} %use to shade in table cell
+\newcommand{\grycekk}{\cellcolor{lightgray}} %use to shade in table cell
+\newcommand{\whicell}{\cellcolor{antiquewhite}} %use to shade in table cell
+%%%%%
+
+
+%%%%% colors
+%http://latexcolor.com/
+%https://en.wikibooks.org/wiki/LaTeX/Colors#:~:text=black%2C%20blue%2C%20brown%2C%20cyan,be%20available%20on%20all%20systems.
+\definecolor{aliceblue}{rgb}{0.94, 0.97, 1.0}
+\definecolor{antiquewhite}{rgb}{0.98, 0.92, 0.84}
+\definecolor{lightmauve}{rgb}{0.86, 0.82, 1.0}
+\definecolor{brilliantlavender}{rgb}{0.96, 0.73, 1.0}
+\definecolor{brandeisblue}{rgb}{0.0, 0.44, 1.0}
+\definecolor{darkmidnightblue}{rgb}{0.0, 0.2, 0.4}
+
+\newcommand{\x}{\cellcolor{aliceblue}} %use to shade in table cell
+\newcommand{\y}{\cellcolor{lightgray}} %use to shade in table cell
+\newcommand{\z}{\cellcolor{antiquewhite}} %use to shade in table cell
+%%%%%
+
+
+%%%%% acronyms
+\newcommand{\acf}{\acrfull} %full acronym
+\newcommand{\acl}{\acrlong} %long acronym
+\newcommand{\acs}{\acrshort} %short acronym
+
+\newcommand{\acfp}{\acrfullpl} %full acronym plural
+\newcommand{\aclp}{\acrlongpl} %long acronym plural
+\newcommand{\acsp}{\acrshortpl} %short acronym plural
+%%%%%
+
+
+%%%%% todonotes
+\newcommandx{\cmt}[2][1=]{\todo[author=\textbf{STRUCTURE},tickmarkheight=0.15cm,linecolor=red,backgroundcolor=red!25,bordercolor=black,#1]{#2}}
+\newcommandx{\con}[2][1=]{\todo[author=\textbf{CONTENT},tickmarkheight=0.15cm,linecolor=brilliantlavender,backgroundcolor=brilliantlavender,bordercolor=black,#1]{#2}}
+\newcommandx{\rab}[2][1=]{\todo[noline,author=\textbf{RAB},backgroundcolor=Plum!25,bordercolor=black,#1]{#2}}
+
+
+%\newcommandx{\jon}[2][1=]{\todo[noline,author=\textbf{ATTN: Johnson},backgroundcolor=blue!25,bordercolor=black,#1]{#2}}
+%\newcommandx{\han}[2][1=]{\todo[noline,author=\textbf{ATTN: Haney},backgroundcolor=OliveGreen!25,bordercolor=black,#1]{#2}}
+%\newcommandx{\rab}[2][1=]{\todo[author=\textbf{RAB},tickmarkheight=0.15cm,linecolor=Plum,backgroundcolor=Plum!25,bordercolor=black,#1]{#2}}
+%\newcommandx{\han}[2][1=]{\todo[author=\textbf{ATTN: Haney},tickmarkheight=0.15cm,linecolor=OliveGreen,backgroundcolor=OliveGreen!25,bordercolor=OliveGreen,#1]{#2}}
+%\newcommandx{\jon}[2][1=]{\todo[author=\textbf{ATTN: Johnson},tickmarkheight=0.15cm,linecolor=blue,backgroundcolor=blue!25,bordercolor=blue,#1]{#2}}
+
+
+% highlighting 
+\DeclareRobustCommand{\hlc}[1]{{\sethlcolor{LimeGreen}\hl{#1}}}
+\makeatletter
+    \if@todonotes@disabled
+    \newcommand{\hlh}[2]{#1}
+    \else
+    \newcommand{\hlh}[2]{\han{#2}\hlc{#1}}
+    \fi
+    \makeatother
+
+\DeclareRobustCommand{\hld}[1]{{\sethlcolor{CornflowerBlue}\hl{#1}}}
+\makeatletter
+    \if@todonotes@disabled
+    \newcommand{\hlj}[2]{#1}
+    \else
+    \newcommand{\hlj}[2]{\jon{#2}\hld{#1}}
+    \fi
+    \makeatother
+
+\DeclareRobustCommand{\hlf}[1]{{\sethlcolor{lightmauve}\hl{#1}}}
+\makeatletter
+    \if@todonotes@disabled
+    \newcommand{\hlb}[2]{#1}
+    \else
+    \newcommand{\hlb}[2]{\rab{#2}\hlf{#1}}
+    \fi
+    \makeatother
+%%%%%
+
+
+%%%%% table alignments
+\newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}m{#1}} %uses \raggedright with m,p{} in table column
+\newcolumntype{C}[1]{>{\centering\let\newline\\\arraybackslash\hspace{0pt}}m{#1}} %uses \raggedright with m,p{} in table column
+\newcolumntype{R}[1]{>{\raggedleft\let\newline\\\arraybackslash\hspace{0pt}}m{#1}} %uses \raggedright with m,p{} in table column
+%%%%%
+
+
+%%%%% table contents
+\makeatletter
+\renewcommand\tableofcontents{%
+    \@starttoc{toc}%
+}
+\makeatother
+
+\makeatletter
+\renewcommand\listoffigures{%
+    \@starttoc{lof}%
+}
+\makeatother
+
+\makeatletter
+\renewcommand\listoftables{%
+    \@starttoc{lot}%
+}
+\makeatother
+
+\makeatletter
+\newcommand*\ftp{\fontsize{16.5}{17.5}\selectfont}
+\makeatother
+%%%%%
+
+
+%%%%% header and footer
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{} %move page number to bottom right
+%\renewcommand{\headrulewidth}{0pt} %turn off line in header
+\lhead{\scriptsize NE585}
+\chead{\scriptsize \textit{Project 4 -- Nuclear reactor theory}}
+\rhead{\scriptsize \today}
+\rfoot{\thepage}
+%%%%%
+
+
+%%%%% acronyms
+%\input{$ACRONYM/acronyms}
+%\input{../acronyms/acronyms}
+%%%%%
+
+
+\begin{document}
+
+\begin{titlepage}
+	\title{
+		NE585 -- Nuclear fuel cycle analysis\\
+		Project 4 -- Nuclear reactor theory\\
+	}
+	\author{
+		Conner Skousen
+		\\ \\ \\
+		University of Idaho $\sq$ Idaho Falls Center for Higher Education
+		\\ \\
+		Nuclear Engineering and Industrial Management Department
+		\\ \\ \\
+		skou7625@vandals.uidaho.edu
+	}
+	\clearpage %not have page number on title page
+	\maketitle
+	\vspace*{\fill}
+	\begin{flushright}{
+			Total -- 400
+		}
+	\end{flushright}
+	\thispagestyle{empty} %start with page number 1 on second page
+\end{titlepage}
+
+
+\section{Neutron multiplication factor -- (25)}
+Find the neutron multiplication factor for a fuel of (1) 90\% $^{235}U$ and 10\% $^{238}U$, (2) pure $^{239}Pu$, and (3) pure $^{233}U$ for thermal neutrons. Do the same for fast neutrons ($\sim 2 \; MeV$). Calculate $\eta$; don't just look it up in the book. Assume $\epsilon p$ is approximately unity
+
+
+\textit{Comment on any major characteristics of these results in terms of fast v thermal reactors.}
+
+
+The equation for the neutron multiplication factor is:
+\begin{equation}
+	k = \eta f \epsilon p
+\end{equation}
+With $\epsilon p = 1$ and no moderator the four factor equation becomes:
+\begin{equation}
+	\begin{aligned}
+		k    & = \eta                          \\
+		\eta & = \frac{\nu \Sigma_f}{\Sigma_a}
+	\end{aligned}
+\end{equation}
+
+\begin{equation}
+	\label{eq3}
+	k = \frac{\nu \Sigma_f}{\Sigma_a}
+\end{equation}
+
+\subsection{}
+
+For $90\%$ $^{235}U$ and $10\%$ $^{238}U$ with a thermal energy of $0.0253eV$ we find $\nu = 2.43$, $\sigma_f^{235} = 586.6 b$, $\sigma_f^{238} = 0b$, $\sigma_a^{235} = 686b$, $\sigma_a^{238} = 2.68b$.
+\begin{equation*}
+	k = \frac{2.43*.9*586.6}{.9*686 + .1*2.68}
+\end{equation*}
+\begin{center}
+	\fbox{$k = 2.0698$}
+\end{center}
+
+With a fast energy of $2MeV$ we find $\nu = 2.65$, $\sigma_f^{235} = 1.289 b$, $\sigma_f^{238} = 0.54b$, $\sigma_a^{235} = 1.35b$, $\sigma_a^{238} = 0.59b$.
+\begin{equation*}
+	k = \frac{2.65*(.9*586.6 + .1 * 1.289)}{.9*1.35 + .1*0.59}
+\end{equation*}
+\begin{center}
+	\fbox{$k = 1.8435$}
+\end{center}
+
+\subsection{}
+Using \eqref{eq3} for pure $^{239}Pu$ and these variables for a thermal reaction,
+$\nu = 2.87$, $\sigma_f^{239} = 747.2 b$,  $\sigma_a^{239} = 1017.3b$.
+
+\begin{equation*}
+	k = \frac{2.87*747.2}{1017.3}
+\end{equation*}
+\begin{center}
+	\fbox{$k=2.111$}
+\end{center}
+
+For a fast reaction we have, $\nu = 3.18$, $\sigma_f^{239} = 1.978 b$,  $\sigma_a^{239} = 1.993b$.
+\begin{equation*}
+	k= \frac{3.18*1.978}{1.993}
+\end{equation*}
+\begin{center}
+	\fbox{$k=3.15$}
+\end{center}
+\subsection{}
+For pure $^{233}U$ at $0.0253eV$, $\nu = 2.49$, $\sigma_f^{233} = 533.9 b$,  $\sigma_a^{233} = 576.3b$.
+\begin{equation*}
+	k=\frac{2.49*533.9}{576.3}
+\end{equation*}
+\begin{center}
+	\fbox{$k=2.30$}
+\end{center}
+For pure $^{233}U$ at $2MeV$, $\nu = 2.68$, $\sigma_f^{233} = 1.99 b$,  $\sigma_a^{233} = 2.02b$.
+\begin{equation*}
+	k=\frac{2.68*1.99}{2.02}
+\end{equation*}
+\begin{center}
+	\fbox{$k=2.664$}
+\end{center}
+
+For fast vs thermal reactions we normally expect $k$ to go down when moving from fast to thermal reactions. In this case, we had
+pure fuel and no moderators. Because of this we had an increase of $k$ in most cases because of the higher $\nu$ values. When
+there was $^{238}U$ present it absorbed the extra neutron created in the high energy situation and lowered $k$.
+
+\newpage
+
+\section{Enrichment -- (30)}
+What is the minimum $^{235}U$ enrichment needed for a critical assembly of a homogenous core of $^{235}U$ and $^{238}U$? Assume $\epsilon p$ is approximately unity and a thermal core. Comment on the results.
+
+
+\textit{This is kind of a trick question.}
+
+
+This situation is very similar to the first problem. We will using \eqref{eq3} again but assume that $k=1$.
+the additional equation that we need is:
+
+\begin{equation}
+	\Sigma = n \sigma
+\end{equation}
+combining these equations and making $n$ equal to the percentage of $^{235}U$ we have:
+\begin{equation}
+	\frac{n \nu^{235} \sigma^{235}_f}{n \sigma^{235}_a + (1-n) \sigma^{238}_a} = 1
+\end{equation}
+
+Solving for $n$
+
+\begin{equation}
+	n = \frac{\sigma^{238}_a}{\nu^{235} \sigma^{235}_f - \sigma^{235}_a + \sigma^{238}_a}
+\end{equation}
+
+Using values from above for thermal reactions we find:\\
+\begin{center}
+	\fbox{$n=0.361\%$}
+\end{center}
+
+This is a trick question for two reasons. The first is that the required percentage is lower than the composition of naturally
+occuring uranium. The second is that this would be a thermal reaction. The thermal reaction would require a moderator, which
+is not mentioned in this situation.
+
+\newpage
+
+\section{Fissioning your electricity bill -- (25)}
+What is the fission rate, in fissions per day, for a 1000 MWe reactor? Assume 200 MeV is released per fission and 35\% reactor efficiency. If 1.16 atoms of $^{235}U$ are consumed per fission, then how many atoms are consumed per day due to fission? How many grams of $^{235}U$ per day is this? Given how much your last monthly electric bill was, how much $^{235}U$ did you consume per day?  Assume uranium costs (\$100/kg.)
+
+
+\textit{Comment on the results.}
+To find the fissions per day we need the required thermal output of the reactor.
+\begin{equation}
+	\label{eq7}
+	MW_{th} = \frac{MW_e}{\eta}
+\end{equation}
+
+We then can use unit conversion to find the fissions per day.
+\begin{equation}
+	\label{eq8}
+	\frac{fissions}{day} = W_{th}  \frac{s}{day} \frac{eV}{J} \frac{fission}{eV}
+\end{equation}
+With numbers we have:
+\begin{equation*}
+	\frac{fissions}{day} = 2.857*10^{9} * 86400 * 6.242*10^{18} * 0.005
+\end{equation*}
+\begin{equation*}
+	\boxed{\frac{fissions}{day} = 7.704 * 10^{24}}
+\end{equation*}
+
+To find atoms consumed per day:
+\begin{equation}
+	\label{eq9}
+	\frac{atoms}{day} = \frac{fissions}{day} \frac{atoms}{fission}
+\end{equation}
+with numbers:
+\begin{equation*}
+	\frac{atoms}{day} = 7.704*10^{24} * 1.16
+\end{equation*}
+\begin{equation*}
+	\boxed{\frac{atoms}{day} = 8.936*10^{24}}
+\end{equation*}
+
+To find the grams cosumed in a day by the power plant:
+\begin{equation}
+	\label{eq10}
+	\frac{grams}{day} = \frac{\frac{atoms}{day} \frac{grams}{mol}}{\frac{atoms}{mol}}
+\end{equation}
+Where atoms per mol is  Avogadro's number.
+
+\begin{equation*}
+	\frac{grams}{day} = \frac{8.936*10^{24} * 235.0439}{6.022*10^{23}}
+\end{equation*}
+
+\begin{equation*}
+	\boxed{\frac{grams}{day} = 3488}
+\end{equation*}
+
+To find the grams consumed in a day by a house assuming $100kWh$ monthly usage we need to find the
+daily kW usage.
+\begin{equation}
+	\frac{kW}{day} = \frac{kWh}{month}\frac{month}{day}\frac{1}{h}
+\end{equation}
+Assuming 24 hours of usage a day:
+\begin{equation*}
+	\frac{kW}{day} = \frac{100}{30 * 24}
+\end{equation*}
+\begin{equation*}
+	\frac{kW}{day} = 0.1389
+\end{equation*}
+
+With our daily kilowatt usage we can use \cref{eq7,eq8,eq9,eq10} to calculate the
+grams used per household per day.
+\begin{equation*}
+	\boxed{\frac{grams}{day} = 4.844 * 10 ^{-7}}
+\end{equation*}
+
+Assuming a price of \$100 per kilogram for $^{235}U$, the average household cosumes
+\begin{equation*}
+	\boxed{\frac{\$}{day} = 4.84*10^{-8}}
+\end{equation*}
+
+\newpage
+
+\section{Neutron flux and current density -- (25)}
+Derive the expression for neutron flux and current density for a point source [S n/s] in an infinite vacuum [$D = 0$]. Think physically about what is going on.
+
+Knowing that $\phi$ has units of $neutrons \ cm^{-2} s^{-1}$ it reasons that that the relationship between S and $\phi$ will be
+
+\begin{equation}
+	\label{eq12}
+	\phi A = S
+\end{equation}
+
+The area around a point source would be the surface area of a sphere. To model a changing area we can take the integral of \eqref{eq12} to get:
+
+\begin{equation}
+	\label{eq13}
+	\oint_A \phi\, dA = S
+\end{equation}
+and for a sphere,
+\begin{equation}
+	\label{eq14}
+	dA = r^2 \sin\theta\, d\theta\, d\psi
+\end{equation}
+
+combining \eqref{eq13} and \eqref{eq14}:
+
+\begin{equation}
+	\int_0^{2\pi}\!\!\int_0^{\pi} \phi\, r^2 \sin\theta\, d\theta\, d\psi = S
+\end{equation}
+
+Taking the integrals and solving for $\phi$:
+\begin{equation}
+	\boxed{\phi = \frac{S}{4\pi r^2}}
+\end{equation}
+
+Because the neutron density vector is the flux times a unit vector
+\begin{equation}
+	\boxed{J = \frac{S}{4\pi r^2}\hat{r}}
+\end{equation}
+
+\newpage
+
+\section{Neutron flux and geometry I -- (30)}
+If three isotropic point sources of equal strength in an infinite \textit{medium} are located at three corners of an equilateral triangle with sides of length $a$, what is the flux and current at the midpoint of one side of the triangle? The center of the triangle?
+
+\noindent\textit{D does not equal zero here.}
+
+Using equation [5.33] and an equation derived in example 5.1 from Lamarsh, we have:
+
+\begin{equation}
+	\label{eq18}
+	\phi(r) = \frac{S}{4\pi D r}\exp(-\frac{r}{L})
+\end{equation}
+
+\begin{equation}
+	\label{eq19}
+	J(r) = \frac{S}{4\pi}\left(\frac{1}{rL} + \frac{1}{r^2}\right)\exp(-\frac{r}{L}) \ \hat{r}
+\end{equation}
+
+We can find the flux and current through a point from point sources with the following equations:
+\begin{equation}
+	\label{eq20}
+	\phi_{point} = \sum_{i=1}^{n}\phi_i
+\end{equation}
+\begin{equation}
+	\label{eq21}
+	J_{point} = \sum_{i=1}^{n} J_i
+\end{equation}
+For the side of the triangle we will have different radii
+\begin{equation*}
+	r_1 = \frac{a}{2}, \quad r_2 = \frac{a}{2}, \quad r_3 = \frac{a\sqrt{3}}{2}
+\end{equation*}
+
+Using \eqref{eq18} and \eqref{eq20} with our radii, we can find the flux through a point on the side of the triangle.
+
+\begin{equation*}
+	\begin{aligned}
+		\phi_{side} & = \phi(\frac{a}{2}) + \phi(\frac{a}{2}) + \phi(\frac{a \sqrt{3}}{2})                                  \\
+		            & = 2\ \phi(\frac{a}{2}) + \phi(\frac{a \sqrt{3}}{2})                                                   \\
+		            & = \frac{S}{\pi D a} \exp(-\frac{a}{2L}) + \frac{S}{2 \pi D a \sqrt{3}}\exp(-\frac{a \sqrt{3}}{2L})    \\
+		            & = \frac{S}{\pi D a}\left[\exp(-\frac{a}{2L}) + \frac{\sqrt{3}}{6}\exp(- \frac{a \sqrt{3}}{2L})\right]
+	\end{aligned}
+\end{equation*}
+
+With \eqref{eq19} and \eqref{eq21} with our radii, we can find the current through a point of the side of the triangle.
+
+\begin{equation*}
+	J_{side} = J(\frac{a}{2}) + J(\frac{a}{2}) + J(\frac{a \sqrt{3}}{2})
+\end{equation*}
+Because the two radii with equal lengths will be opposite in direction they will cancel each other out which gives
+\begin{equation*}
+	\begin{aligned}
+		J_{side} & = J(\frac{a \sqrt{3}}{2})                                                                            \\
+		         & = \frac{S}{4\pi}\left(\frac{2 \sqrt{3}}{3 a L} + \frac{4}{3 a^2}\right)\exp(-\frac{a \sqrt{3}}{2 L})
+	\end{aligned}
+\end{equation*}
+
+So for a point on the side of the triangle
+
+\begin{equation*}
+	\boxed{
+		\begin{aligned}
+			\phi_{side} & = \frac{S}{\pi D a}\left[\exp(-\frac{a}{2L}) + \frac{\sqrt{3}}{6}\exp(- \frac{a \sqrt{3}}{2L})\right] \\
+			J_{side}    & = \frac{S}{4\pi}\left(\frac{2 \sqrt{3}}{3 a L} + \frac{4}{3 a^2}\right)\exp(-\frac{a \sqrt{3}}{2 L})
+		\end{aligned}
+	}
+\end{equation*}
+
+The center of a triangle is a similar proccess to the side. It will have three equal radii.
+
+\begin{equation*}
+	r = \frac{a}{\sqrt{3}}
+\end{equation*}
+
+Using \cref{eq18,eq19,eq20,eq21} with our new radii
+
+\begin{equation*}
+	\boxed{\begin{aligned}
+			\phi_{center} & = \frac{3 \sqrt{3} S}{4 \pi D a} \exp(-\frac{a \sqrt{3}}{3 L}) \\
+			J_{center}    & = 0
+		\end{aligned}
+	}
+\end{equation*}
+
+\newpage
+
+\section{Maximum flux -- (30)}
+For the infinite, bare slab geometry of thickness [2a] with source $S \; n/cm^2/s$, \textit{derive} the flux and the maximum flux. In the 2nd edition, it's on p203, eq. 5.41, but should be just around there in the other editions. Neglect the extrapolated distance.
+
+\begin{equation}
+	\frac{d^2 \phi}{dx^2} - \frac{1}{L^2} \phi = 0
+\end{equation}
+solving this equation we have
+\begin{equation}
+	\label{eq23}
+	\phi = Ae^{-x/L} + Ce^{x/L}
+\end{equation}
+
+at the boundary condition $a$
+\begin{equation}
+	\phi(a) = Ae^{-a/L} + Ce^{a/L} = 0
+\end{equation}
+Solveing for $C$
+\begin{equation}
+	\label{eqC}
+	C = -Ae^{-2a/L}
+\end{equation}
+
+Putting \eqref{eqC} into \eqref{eq23}
+
+\begin{equation}
+	\label{eq26}
+	\phi = A \left[e^{-x/L} - e^{(x-2a)/L}\right]
+\end{equation}
+
+To solve for $A$ we can take the limit of the current as $x$ approaches 0.
+\begin{equation}
+	\label{eq27}
+	J = -D \frac{d\phi}{dx}
+\end{equation}
+
+\begin{equation}
+	\label{eq28}
+	\lim_{x \rightarrow 0} J(x) = \frac{S}{2}
+\end{equation}
+
+Taking the derivative of \eqref{eq26} and putting that into \eqref{eq27}
+
+\begin{equation}
+	\label{eq29}
+	J = \frac{AD}{L} \left[e^{x/L} + e^{(x-2a)/L}\right]
+\end{equation}
+
+Putting this into \eqref{eq28} and taking the limit
+\begin{equation}
+	\frac{AD}{L}\left[1 - e^{-2a/L}\right] = \frac{S}{2}
+\end{equation}
+
+Solving for $A$ and putting that into \eqref{eq26}
+
+\begin{equation}
+	\label{eq31}
+	\phi = \frac{SL}{2D} \frac{e^{-x/L} - e^{(x-2a)/L}}{1-e^{-2a/L}}
+\end{equation}
+
+Multiplying the right hand side of \eqref{eq31} by $e^{a/L} / e^{a/L}$ will help simplify the equation.
+
+\begin{equation}
+	\phi = \frac{SL}{2D} \frac{e^{(a-x)/L} - e^{(x-a)/L}}{e^{a/L} - e^{-a/L}}
+\end{equation}
+
+Recognizing that this can be futher simplified by using hyperbolic funcitions, our final equation is:
+
+\begin{equation}
+	\boxed{\phi = \frac{SL}{2D} \frac{\sinh(\frac{a-x}{L})}{\cosh(\frac{a}{L})}}
+\end{equation}
+
+\newpage
+
+\section{Two group theory -- (25)}
+For the infinite bare slab geometry again, assume a fast, constant \textit{point source} $s \; n/cm^2/s$, derive explicit expressions for the fast and the thermal flux using two group diffusion theory as follows --
+\begin{equation} \label{eq-fast-flux}
+	D_1\nabla^2{\phi_1}-\Sigma_A^1\phi_1-\Sigma_{1 \rightarrow 2}\phi_1+\Sigma_{2 \rightarrow 1}\phi_2+s=0
+\end{equation}
+
+\begin{equation} \label{eq-thermal-flux}
+	D_2\nabla^2{\phi_2}-\Sigma_A^2\phi_2-\Sigma_{2 \rightarrow 1}\phi_2+\Sigma_{1 \rightarrow 2}\phi_1=0
+\end{equation}
+
+\noindent Hints and tips --
+\begin{enumerate}
+	\item There is only a fast source. Leave it as $s$.
+	\item Don't worry about boundary conditions. Leave in the constants and just get the general solution.
+	\item Don't assume either absorption cross section is zero.
+\end{enumerate}
+
+
+\textit{This differential equation system is very common to many engineering problems. There is a standard solution approach that can be found with some research. The solution procedure is not tricky, but it can be tedious.}
+
+
+
+\newpage
+
+\section{Neutron flux and geometry II -- (30)}
+Derive the flux for a rectangular parallelepiped. See the section on the slab reactor, 6.2 in the second edition and assume a separable solution. Show the buckling. Compute maximum to average flux.
+
+equation \eqref{eq36} is taken from equation 6.16 in Lamarsh. It is for a bare slab reactor but because there is symmetry in a parrallelpiped reactor we can use
+this equation for each axis fo the reactor. We will solve the equation for $x$ as far as we can go until the symmetry is needed.
+
+\begin{equation}
+	\label{eq36}
+	\frac{d^2 \phi}{dx^2} + B^2 \phi = 0
+\end{equation}
+
+Solving the differential equation we get:
+\begin{equation}
+	\label{eq37}
+	\phi_x = A \cos(B_x x) + C \sin(B_x x)
+\end{equation}
+
+The buckling in the x-directon is
+\begin{equation}
+	\label{eq38}
+	B_x = \frac{\pi}{\tilde{a}}
+\end{equation}
+
+Taking the derivative of \eqref{eq37} and setting it equal to 0 and $x = 0$ will allow us to solve for $C$. Doing this we find that $C=0$.
+Plugging in our new $C$ value and \eqref{eq38} our new equation is,
+\begin{equation}
+	\label{eq39}
+	\phi_x = A \cos(\frac{\pi}{\tilde{a}} x)
+\end{equation}
+
+We can solve for $A$ by using the reactor power equation.
+\begin{equation}
+	\label{eq40}
+	P = E_R \Sigma_f \int_{-a/2}^{a/2} \phi(x) dx
+\end{equation}
+
+Using \eqref{eq39} and \eqref{eq40} we get
+\begin{equation}
+	P = E_R \Sigma_f A \frac{2 \tilde{a}}{\pi} \sin(\frac{\pi a}{2 \tilde{a}})
+\end{equation}
+
+Assuming that $a \approx \tilde{a}$ and solving for $A$
+
+\begin{equation}
+	\label{eq42}
+	A = \frac{P \pi}{2 E_R \Sigma_f \tilde{a}}
+\end{equation}
+
+Using \eqref{eq39} and \eqref{eq42}
+\begin{equation}
+	\label{eq43}
+	\phi_x = \frac{P \pi}{2 E_R \Sigma_f \tilde{a}} \cos(\frac{\pi}{\tilde{a}} x)
+\end{equation}
+
+From the symmetry of the reactor we know that \eqref{eq43} can be used for both the $y$ and $z$ axis respectively. We also know
+\begin{equation}
+	\label{eq44}
+	\phi = \phi_x \phi_y \phi_z
+\end{equation}
+
+Using \eqref{eq43} and \eqref{eq44} we can find the total flux of the reactor.
+\begin{equation}
+	\boxed{\phi = \frac{P \pi^3}{8 E_R \Sigma_f \tilde{a} \tilde{b} \tilde{c}} \cos(\frac{\pi x}{\tilde{a}}) \cos(\frac{\pi y}{\tilde{b}}) \cos(\frac{\pi z}{\tilde{c}})}
+\end{equation}
+
+The maximum flux will be when all the cosines are equal to 1
+\begin{equation}
+	\boxed{\phi_{max} = \frac{P \pi^3}{8 E_R \Sigma_f \tilde{a} \tilde{b} \tilde{c}}}
+\end{equation}
+
+\newpage
+
+\section{Critical geometry -- (25)}
+What is the critical size of the previous parallelepiped reactor for a homogeneous mixture of $^{239}Pu$ and $Na$, with atom densities of $0.00395 \times 10^{24}$ and $0.0234 \times 10^{24}$, respectively. Make assumptions on the relationship between the x, y, z dimensions. Neglect extrapolation distance.
+
+Assuming that $x=y=z$, we can find the size of the parallelepiped reactor using the buckling.
+For a parallelepiped reactor the axial buckling is
+
+\begin{equation}
+	\label{eq47}
+	B^2_x = \left(\frac{\pi}{x}\right)^2
+\end{equation}
+and the total buckling is
+\begin{equation}
+	\label{eq48}
+	B^2 = B^2_x + B^2_y + B^2_z
+\end{equation}
+
+Combining \eqref{eq48} and \eqref{eq47} with our assumption that all the side lengths are equal, and calling the side length $a$
+
+\begin{equation}
+	B^2 = 3 \left(\frac{\pi}{a}\right)^2
+\end{equation}
+
+Using equation 6.6 from Lamarsh we have
+\begin{equation}
+	B^2 = \frac{\nu \Sigma_f - \Sigma_a}{D}
+\end{equation}
+where
+\begin{equation}
+	D = \frac{1}{3 \Sigma_s (1-\frac{2}{3A})}
+\end{equation}
+
+Where $A=$ the atomic number of the fuel.
+
+Setting our different buckling equations equal to each other gives us
+\begin{equation*}
+	\left(\frac{\pi}{a}\right)^2 = \Sigma_s \left(1-\frac{2}{3A}\right) (\nu \Sigma_f - \Sigma_a)
+\end{equation*}
+and solving for $a$
+\begin{equation}
+	a = \frac{\pi^2}{\sqrt{\Sigma_s \left(1-\frac{2}{3A}\right)(\nu \Sigma_f - \Sigma_a)}}
+\end{equation}
+
+After plugging in all our numbers we find that
+\begin{equation*}
+	\boxed{a = 88.48 cm}
+\end{equation*}
+
+\newpage
+
+\section{Critical mass -- (25)}
+A spherical thermal reactor of R = 50 cm contains a homogenous core of $^{235}U$ and water. Find the mass of $^{235}U$. It is reflected by graphite. Find the new critical mass. Use room temperature; i.e., standard cross sections.
+
+\subsection{No Reflector}
+For a reactor with no reflector we can use the following equations to find the critical mass
+
+\begin{equation}
+	\label{eq53}
+	Z = \frac{1 + B^2 (L_{tm}^2 + \tau_m)}{\eta - 1 - B^2\tau_m}
+\end{equation}
+
+\begin{equation}
+	\label{eq54}
+	m_f = Z \frac{\sigma_{aM} M_F}{g_{aF} \sigma_{aF} M_M} m_M
+\end{equation}
+
+For a spherical reactor $B=\frac{\pi}{R}$. From Lamarsh we have the values
+$L_{tm} = 2.85$, $\tau_m = 27$, $\eta = 2.065$, and solving for buckling, $B=0.0628$.
+
+\begin{equation*}
+	\begin{aligned}
+		Z & = \frac{1 + 0.00395(2.85^2 + 27)}{2.065 - 1 - 0.00395*27} \\
+		Z & = 1.188
+	\end{aligned}
+\end{equation*}
+
+Finding values for \eqref{eq54},
+
+\begin{equation*}
+	m_f = 1.188 \frac{0.665*235}{0.978 * 686 * 18.01} 523.6
+\end{equation*}
+
+\begin{equation*}
+	\boxed{m_{^{235}U} = 8.052 kg }
+\end{equation*}
+
+\subsection{Graphtie Reflector}
+
+With the addition of the reflector \eqref{eq53} and \eqref{eq54} both change.
+
+\begin{equation}
+	\label{eq55}
+	Z = \frac{1 + B^2 L_{tm}^2}{\eta - 1}
+\end{equation}
+
+Buckling needs to be solved again. With the reflector it can be found using this equation.
+
+\begin{equation}
+	BR \cot(BR) = 1 - \frac{D_r}{D_m} \left(\frac{R}{L_r} + 1 \right)
+\end{equation}
+
+Using a numerical solver we find
+
+\begin{equation*}
+	B = 0.0565
+\end{equation*}
+
+With our new value of B and using \eqref{eq55}
+
+\begin{equation*}
+	\begin{aligned}
+		Z & = \frac{1 + 0.0565^2 * 2.85^2}{2.065 - 1} \\
+		Z & = 0.963
+	\end{aligned}
+\end{equation*}
+
+\begin{equation*}
+	m_f = 0.963 \frac{0.665*235}{0.978 * 686 * 18.01} 523.6
+\end{equation*}
+
+\begin{equation*}
+	\boxed{m_{^{235}U} = 6.529 kg }
+\end{equation*}
+
+\newpage
+
+\section{Reactivity equation -- (30)}
+Derive the reactivity equation. Work through the derivation in the book (or wherever) and explain the steps sufficiently in terms of the physics of what is going on.
+\begin{equation} \label{eq-reactivity}
+	\rho=\frac{\omega l_P}{1+\omega l_P}+\frac{\omega}{1+\omega l_P}\cdot\frac{\beta}{\omega+\lambda}
+\end{equation}
+
+
+Prove that $\omega$ is the reciprocal of the stable period with math. Why is there an asymptote at $\rho = 1$? What does that mean physically?
+
+
+
+
+
+\newpage
+
+\section{Reactor period -- (25)}
+Plot reactor period versus absolute value of reactivity for $l_P = 10^{-6},10^{-5},...,10^{-1}$ seconds for the six groups of delayed neutrons for fast fission in $^{235}U$. What observations can be drawn regarding \textit{reactor operation?} Compare to the figure at the beginning of chapter 7 (The Time-Dependent Reactor). It's 7.2 in the 2nd edition.
+
+
+
+
+
+\newpage
+
+\section{Delayed neutrons -- (30)}
+Using the six group reactivity equation for $^{235}U$, show with math that for increasingly negative reactivity, the period is limited (controlled) by the decay of the longest lived precursor. At about what reactivity does this occur? What is the period (\textit{the actual number})?
+
+
+
+
+
+\newpage
+
+\section{Neutron poison production -- (30)}
+Solve for the $^{135}Xe$ and $^{135}I$ concentrations \textit{analytically}, assuming a constant, average thermal flux of $10^{14} n/cm^2/s$. Plot the concentration as a function of time and note any important trends from t = 0 to 500 h. From t = 0 to 200 h, the reactor operates at full power. The reactor is instantaneously scrammed at t = 200 h. Assume a reactor with solely $^{235}U$ with no resonance absorbers or fissionable material. (Just solve the two equations and make whatever simplifying assumptions).
+
+
+
+
+
+\newpage
+
+\section{Reactor operation -- (15)}
+What is the period for a critical reactor?
+
+
+
+
+
+\newpage
+
+\section{BONUS -- Xenon equilibrium time -- (50)}
+What is the equilibrium time for $^{135}Xe$?
+
+\vspace{\baselineskip}
+
+\textit{Show with math.}
+
+
+
+
+
+%%%%% header and footer
+\pagestyle{fancyplain}
+\fancyhf{} %clear header and footer 
+\renewcommand{\headrulewidth}{0pt} %set line thickness in header; uncomment as is to remove line
+\rfoot{\fancyplain{}{\thepage}}
+\nolinenumbers
+%%%%%
+
+
+%%%%%%% citations
+%
+%%% make sure $BIBREF contains the path to each bib file in .bashrc
+%%% make sure Overleaf has the latexmkrc pointing to where the bib and bst are located
+%
+% \bibliographystyle{nsf}
+% \setlength{\bibhang}{0pt}
+% \bibliography{}
+%
+%%%%%%%
+
+
+\newpage
+
+
+\section*{Tables}
+
+ {%
+  \let\oldnumberline\numberline%
+  \renewcommand{\numberline}{\tablename~\oldnumberline}%
+  \listoftables%
+ }
+
+
+\newpage
+
+
+%\tagpdfsetup{table/header-rows=1}
+%\begin{longtable}{|c|c|}
+%        \caption{Average counts for unknown radioactive sample}
+%        \label{tab-half-life}
+%        \\
+%        \hline
+%        \textbf{Time (s)}& 
+%        \textbf{Counts per second (cps)}
+%        \\
+%        \hline
+%        \endfirsthead
+%        0
+%        &1000
+%        \\
+%        30
+%        &856.7
+%        \\
+%        60
+%        &734.0
+%        \\
+%        90
+%        &628.8
+%        \\
+%        120
+%        &538.8
+%        \\
+%        150
+%        &461.6
+%        \\
+%        180
+%        &395.4
+%        \\
+%        210
+%        &338.8
+%        \\
+%        240
+%        &290.3
+%        \\
+%        270
+%        &248.7
+%        \\
+%        300
+%        &213.0
+%        \\
+%        330
+%        &182.5
+%        \\
+%        360
+%        &156.4
+%        \\
+%        390
+%        &134.0
+%        \\
+%        420
+%        &114.8
+%        \\
+%        450
+%        &98.3
+%        \\
+%        480
+%        &84.2
+%        \\
+%        510
+%        &72.2
+%        \\
+%        540
+%        &61.8
+%        \\
+%        570
+%        &53.0
+%        \\
+%        600
+%        &45.4
+%        \\
+%        \hline
+%\end{longtable}
+
+
+\newpage
+
+
+\section*{Figures}
+
+ {%
+  \let\oldnumberline\numberline%
+  \renewcommand{\numberline}{\figurename~\oldnumberline}%
+  \listoffigures%
+ }
+
+
+\newpage
+
+
+%\begin{figure}[h!]
+%    \centering
+%    \includegraphics[width=0.X\textwidth]{filename}
+%    \caption{Descriptive caption}
+%    \label{fig-label-name}
+%\end{figure}
+
+
+\begin{appendices}
+
+
+	%%%%% formatting
+	\renewcommand{\thesection}{\Roman{section}}
+	%%%%%
+
+
+	%    \section{\acs{mcp} input decks} \label{app-mcnp}
+
+
+	\newpage
+
+
+	\section{Acronyms}
+	\printnoidxglossary[title={}]
+
+
+\end{appendices}
+
+
+\end{document}

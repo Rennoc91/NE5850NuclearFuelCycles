@@ -1,0 +1,613 @@
+%%%%%
+%@TheDoctorRAB
+%%%%%
+%
+%%%%%
+%standard white paper/preproposal format
+%%%%%
+%
+%%%%%
+%PDF tagging accessible file
+%compile with pdflatex
+%run $show-pdf-tags --xml filename.pdf
+%%%%%
+%
+%%%%%
+%REFERENCES
+%neup.bst - numbered citations in order of appearance, short author list with et al in reference section
+%nsf.bst - numbered citations in order of appearance, full author list in references section
+%standard.bst - citations with author last name with et al for more than 2 authors; full author list in references section
+%ans.bst is for ANS only. 
+%
+%author = {Lastname, Firstname and Lastname, Firstname and Lastname, Firstname} for all bst formats
+%bst renders the author list itself
+%
+%author = {{Nuclear Regulatory Commission}} if the author is an organization, institution, etc., and not people
+%
+%title = {{}} for all
+%
+%for all - use \citep{-} - [1] or (Borrelli, 2021) in the text
+%standard.bst \cite{-} - Borrelli (2021) in the text
+%standard.bst lists references alphabetically
+%the rest list numerically
+%%%%%
+
+
+%%%%% enable tagging for accessibility
+%turn off if using titlesec,titletoc
+%\RequirePackage{pdfmanagement-testphase}
+%\DocumentMetadata{
+%    tagging=on,
+%    pdfversion=2.0,
+%    pdfstandard=ua-2,
+%    lang=en-US,
+%    debug={log=all},
+%    testphase={latest,tagpdf},
+%    tagging-setup={math/setup={mathml-AF,mathml-SE}}
+%}
+%\tagpdfsetup{math/alt/use}
+%%%%%
+
+
+%%%%% general 
+\documentclass[11pt,a4paper]{article}
+\usepackage[lmargin=1in,rmargin=1in,tmargin=1in,bmargin=1in]{geometry}
+\usepackage[pagewise]{lineno} %linenumbering restarts each page
+%\usepackage[running]{lineno} %linenumbering continuous
+\usepackage{mmap} %helps make pdfs copy and paste
+\usepackage{setspace}
+\usepackage{ulem} %strikethrough - do not \sout{\cite{}}
+\usepackage[pdftex,dvipsnames]{xcolor,colortbl} %change font color
+\usepackage{graphicx}
+\usepackage{tablefootnote}
+\usepackage{footnotehyper}
+\usepackage{float}
+%\usepackage{mypythonhighlight,verbatim}
+%\usepackage{subfig}
+\usepackage[yyyymmdd]{datetime} %date format
+\renewcommand{\dateseparator}{.}
+%\graphicspath{{$TEXIMG/}} %path to graphics
+%\setcounter{secnumdepth}{5} %set subsection to nth level
+\usepackage{needspace}
+\usepackage[stable,hang,flushmargin]{footmisc} %footnotes in section titles and no indent; standard.bst
+%\usepackage{enumext}
+\usepackage[inline]{enumitem} %https://www.tug.org/texlive//Contents/live/texmf-dist/doc/latex-dev/latex-lab/latex-lab-enumitem.pdf
+\usepackage{boldline}
+\usepackage{makecell}
+\usepackage{booktabs}
+\usepackage{amssymb}
+\usepackage{gensymb}
+\usepackage{amsmath,nicefrac}
+\usepackage{physics}
+\usepackage{lscape}
+\usepackage{array}
+\usepackage{chngcntr}
+\usepackage{sectsty}
+\usepackage{textcomp}
+\usepackage{lastpage}
+\usepackage{xargs} %for \newcommandx
+\usepackage[colorinlistoftodos,prependcaption,textsize=tiny]{todonotes} %makes colored boxes for commenting
+\usepackage{soul}
+\usepackage{color}
+\usepackage{marginnote}
+\usepackage[figure,table]{totalcount}
+\usepackage{parskip}
+\usepackage{multicol}
+%%%%%
+
+
+%%%%% links and tags
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=blue,
+%    pdftitle={Preproposal}, %turn off if tagging off
+%    pdfauthor={R. A. Borrelli}, %turn off if tagging off
+%    pdfkeywords={preproposal}, %turn off if tagging off
+%    pdflanguage={en-US}, %turn off if tagging off
+%    pdfsubject={preproposal}, %turn off if tagging off
+%    pdfdisplaydoctitle=true  %turn off if tagging off
+} 
+\usepackage[capitalise]{cleveref} %must be loaded after hyperref
+%%%%%
+
+
+%%%%% tikz
+\usepackage{pgf}
+\usepackage{tikz} % required for drawing custom shapes
+\usetikzlibrary{shapes,arrows,automata,trees}
+%%%%%
+
+
+%%%%% fonts
+\usepackage{times}
+%arial - uncomment next two lines
+%\usepackage{helvet}
+%\renewcommand{\familydefault}{\sfdefault}
+%%%%%
+
+
+%%%%% references
+%\usepackage[round,semicolon]{natbib} %for (Borrelli 2021; Clooney 2019) - standard.bst 
+\usepackage[numbers,sort&compress]{natbib} %for [1-3] - nsf.bst, neup.bst
+\setlength{\bibsep}{7pt} %sets space between references
+%\renewcommand{\bibsection}{} %suppresses large 'references' heading
+%\renewcommand\bibpreamble{\vspace{\baselineskip}} %sets spacing after heading if not using default references heading
+%%%%%
+
+
+%%%%% tables and figures
+\usepackage{longtable} %need to put label at top under caption then \\ - use spacing
+\usepackage{tablefootnote}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{tabto} %general tabbed spacing
+\usepackage{pdfpages}
+\usepackage{wrapfig} %wraps figures around text
+\setlength{\intextsep}{0.00mm}
+\setlength{\columnsep}{1.00mm}
+\usepackage[singlelinecheck=false,labelfont=bf]{caption}
+\usepackage{subcaption}
+\captionsetup[table]{justification=centering,skip=5pt,labelformat={default},labelsep=period,name={Table}} %sets a space after table caption
+\captionsetup[figure]{justification=justified,skip=5pt,labelformat={default},labelsep=period,name={Figure}} %sets space above caption, 'figure' format
+\captionsetup[wrapfigure]{justification=centering,aboveskip=0pt,belowskip=0pt,labelformat={default},labelsep=period,name={Fig.}} %sets space above caption, 'figure' format
+\captionsetup[wraptable]{justification=centering,aboveskip=0pt,belowskip=0pt,labelformat={default},labelsep=period,name={Table}} %sets space above caption, 'figure' format
+%%%%%
+
+
+%%%%% watermark
+%\usepackage[firstpage,vpos=0.63\paperheight]{draftwatermark}
+%\SetWatermarkText{\shortstack{DRAFT\\do not distribute}}
+%\SetWatermarkScale{0.20}
+%%%%%
+
+
+%%%%% cross referencing files
+%\usepackage{xr} %for revisions - will cross reference from one file to here
+%\externaldocument{/path/to/auxfilename} %aux file needed
+%%%%%
+
+
+%%%%% toc and glossaries
+\usepackage[toc,title]{appendix}
+\usepackage[acronym,nomain,nonumberlist]{glossaries}
+\makenoidxglossaries
+\usepackage{titlesec,titletoc} %turn on if tagging off and below
+
+
+%%%
+%\titleformat{\part}{\normalfont\large\bfseries\filcenter}{\thepart}{}{}[]
+%\titlespacing*\part{0pt}{0.95\baselineskip}{0.50\baselineskip}
+\titleformat{\section}[runin]{\normalfont\normalsize\bfseries}{\thesection.}{0.5em}{}[]
+\titlespacing*\section{0pt}{0.50\baselineskip}{0.50\baselineskip}
+\titleformat{\subsection}[runin]{\normalfont\normalsize\bfseries}{\thesection\alph{subsection}.}{0.25em}{}[]
+\titlespacing*\subsection{0pt}{0.40\baselineskip}{0.50\baselineskip}
+\titleformat{\subsubsection}[runin]{\normalfont\normalsize\bfseries}{\roman{subsubsection}.}{0.25em}{}[]
+\titlespacing*\subsubsection{9pt}{0.25\baselineskip}{0.50\baselineskip}
+%\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries}{\theparagraph}{-1em}{}[]
+%\titlespacing*\paragraph{0pt}{0.40\baselineskip}{0.50\baselineskip}
+%\titleformat{\subparagraph}[runin]{\normalfont\normalsize\itshape}{\thesubparagraph}{0.25em}{}[]
+%\titlespacing*\subparagraph{15pt}{0.25\baselineskip}{0.50\baselineskip}
+%%%%%
+
+
+%%%%% editing
+\newcommand{\edit}[1]{\textcolor{blue}{#1}} %shortcut for changing font color on revised text
+\newcommand{\fn}[1]{\footnote{#1}} %shortcut for footnote tag
+\newcommand*\sq{\mathbin{\vcenter{\hbox{\rule{.3ex}{.3ex}}}}} %makes a small square as a separator $\sq$
+%\newcommand{\sk}[1]{\sout{#1}} %shortcut for default strikethrough - do not sk through citep
+\newcommand\sk{\bgroup\markoverwith{\textcolor{red}{\rule[0.5ex]{1pt}{1pt}}}\ULon} %strikethrough with red line; not in \section{}
+%\st{} does strikethrough using soul package but does not like acronyms
+\newcommand{\blucell}{\cellcolor{aliceblue}} %use to shade in table cell
+\newcommand{\grycekk}{\cellcolor{lightgray}} %use to shade in table cell
+\newcommand{\whicell}{\cellcolor{antiquewhite}} %use to shade in table cell
+%%%%%
+
+
+%%%%% colors
+%http://latexcolor.com/
+%https://en.wikibooks.org/wiki/LaTeX/Colors#:~:text=black%2C%20blue%2C%20brown%2C%20cyan,be%20available%20on%20all%20systems.
+\definecolor{pridegold}{rgb}{241,179,0}
+\definecolor{aliceblue}{rgb}{0.94, 0.97, 1.0}
+\definecolor{antiquewhite}{rgb}{0.98, 0.92, 0.84}
+\definecolor{lightmauve}{rgb}{0.86, 0.82, 1.0}
+\definecolor{brilliantlavender}{rgb}{0.96, 0.73, 1.0}
+\definecolor{brandeisblue}{rgb}{0.0, 0.44, 1.0}
+\definecolor{darkmidnightblue}{rgb}{0.0, 0.2, 0.4}
+
+\newcommand{\x}{\cellcolor{pridegold}} %use to shade in table cell
+\newcommand{\y}{\cellcolor{lightgray}} %use to shade in table cell
+\newcommand{\z}{\cellcolor{antiquewhite}} %use to shade in table cell
+%%%%%
+
+
+%%%%% acronyms
+\newcommand{\acf}{\acrfull} %full acronym
+\newcommand{\acl}{\acrlong} %long acronym
+\newcommand{\acs}{\acrshort} %short acronym
+
+\newcommand{\acfp}{\acrfullpl} %full acronym plural
+\newcommand{\aclp}{\acrlongpl} %long acronym plural
+\newcommand{\acsp}{\acrshortpl} %short acronym plural
+%%%%%
+
+
+%%%%% todonotes
+\newcommandx{\cmt}[2][1=]{\todo[author=\textbf{STRUCTURE},tickmarkheight=0.15cm,linecolor=red,backgroundcolor=red!25,bordercolor=black,#1]{#2}}
+\newcommandx{\con}[2][1=]{\todo[author=\textbf{CONTENT},tickmarkheight=0.15cm,linecolor=brilliantlavender,backgroundcolor=brilliantlavender,bordercolor=black,#1]{#2}}
+\newcommandx{\rab}[2][1=]{\todo[noline,author=\textbf{RAB},backgroundcolor=Plum!25,bordercolor=black,#1]{#2}}
+
+
+%\newcommandx{\jon}[2][1=]{\todo[noline,author=\textbf{ATTN: Johnson},backgroundcolor=blue!25,bordercolor=black,#1]{#2}}
+%\newcommandx{\han}[2][1=]{\todo[noline,author=\textbf{ATTN: Haney},backgroundcolor=OliveGreen!25,bordercolor=black,#1]{#2}}
+%\newcommandx{\rab}[2][1=]{\todo[author=\textbf{RAB},tickmarkheight=0.15cm,linecolor=Plum,backgroundcolor=Plum!25,bordercolor=black,#1]{#2}}
+%\newcommandx{\han}[2][1=]{\todo[author=\textbf{ATTN: Haney},tickmarkheight=0.15cm,linecolor=OliveGreen,backgroundcolor=OliveGreen!25,bordercolor=OliveGreen,#1]{#2}}
+%\newcommandx{\jon}[2][1=]{\todo[author=\textbf{ATTN: Johnson},tickmarkheight=0.15cm,linecolor=blue,backgroundcolor=blue!25,bordercolor=blue,#1]{#2}}
+
+
+% highlighting 
+\DeclareRobustCommand{\hlc}[1]{{\sethlcolor{LimeGreen}\hl{#1}}}
+\makeatletter
+    \if@todonotes@disabled
+    \newcommand{\hlh}[2]{#1}
+    \else
+    \newcommand{\hlh}[2]{\han{#2}\hlc{#1}}
+    \fi
+    \makeatother
+
+\DeclareRobustCommand{\hld}[1]{{\sethlcolor{CornflowerBlue}\hl{#1}}}
+\makeatletter
+    \if@todonotes@disabled
+    \newcommand{\hlj}[2]{#1}
+    \else
+    \newcommand{\hlj}[2]{\jon{#2}\hld{#1}}
+    \fi
+    \makeatother
+
+\DeclareRobustCommand{\hlf}[1]{{\sethlcolor{lightmauve}\hl{#1}}}
+\makeatletter
+    \if@todonotes@disabled
+    \newcommand{\hlb}[2]{#1}
+    \else
+    \newcommand{\hlb}[2]{\rab{#2}\hlf{#1}}
+    \fi
+    \makeatother
+%%%%%
+
+
+%%%%% table alignments
+\newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}m{#1}} %uses \raggedright with m,p{} in table column
+\newcolumntype{C}[1]{>{\centering\let\newline\\\arraybackslash\hspace{0pt}}m{#1}} %uses \raggedright with m,p{} in table column
+\newcolumntype{R}[1]{>{\raggedleft\let\newline\\\arraybackslash\hspace{0pt}}m{#1}} %uses \raggedright with m,p{} in table column
+%%%%%
+
+
+%%%%% table contents
+\makeatletter
+\renewcommand\tableofcontents{%
+    \@starttoc{toc}%
+}
+\makeatother
+
+\makeatletter
+\renewcommand\listoffigures{%
+    \@starttoc{lof}%
+}
+\makeatother
+
+\makeatletter
+\renewcommand\listoftables{%
+    \@starttoc{lot}%
+}
+\makeatother
+
+\makeatletter
+\newcommand*\ftp{\fontsize{16.5}{17.5}\selectfont}
+\makeatother
+%%%%%
+
+
+%%%%% header and footer
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{} %move page number to bottom right
+%\renewcommand{\headrulewidth}{0pt} %set line thickness in header; uncomment as is to remove line
+\lhead{\scriptsize NE5850}
+\chead{\scriptsize \textit{White Paper Project Proposal}}
+\rhead{\scriptsize \today}
+\rfoot{\thepage}
+%%%%%
+
+
+%%%%% acronyms
+%\input{$ACRONYM/acronyms}
+%\input{../acronyms/acronyms}
+%%%%%
+
+
+%%%%% spacing
+%\onehalfspacing %linespacing
+%\setstretch{1.05} %linespacing
+%\spacing{1.25} %equivalent to 1.5 line spacing in Word
+%%%%%
+
+%%%%% linenumbering
+\linenumbers %toggle line numbers
+\modulolinenumbers[5] %line numbering interval
+%%%%%
+
+%%%% Acronyms
+\newacronym{triso}{TRISO}{Tri-Structure Isotropic}
+\newacronym{htr}{HTR}{High-Temperature Reactors}
+\newacronym{htgr}{HTGR}{High-Temperature Gas Reactors}
+\newacronym{mcnp}{MCNP}{Monte Carlo N-Particle}
+\newacronym{haleu}{HALEU}{High-Assay Low-Enriched Uranium}
+\newacronym{lwr}{LWR}{Light Water Reactor}
+\newacronym{loca}{LOCA}{Loss-of-Coolant Accident}
+
+\begin{document}
+
+
+{\centering 
+    \textbf{Effects of pebble geometry and enrichment on TRISO fuel\\
+    NE5850 -- Nuclear Fuel Cycle Analysis Design Project\\}
+    \vspace{0.10in}
+    Conner Skousen\\
+    University of Idaho $\sq$ Idaho Falls Center for Higher Education\\
+    Department of Nuclear Engineering and Industrial Management
+\par
+}
+
+\noindent\makebox[\linewidth]{\rule{\textwidth}{0.5pt}} %horizontal line spanning margins
+
+
+\section{Proposed Research}
+We propose to research the effects of different geometries and fuel enrichment levels in \gls{triso} fuel. TRISO fuel is composed of small fuel kernels that are enclosed in layers of Pyrolytic Carbon and Silicon Carbide. Roughly 18,000 kernels are embedded in a spherical graphite matrix called a pebble \cite{XEnergyTRISOX}. The placement of the kernels within the pebble have been shown to impact performance \cite{Impson2025}. Because of this, we would like to perform \gls{mcnp} simulations to model different kernel placements within the pebble. TRISO fuel uses \gls{haleu}, which has an enrichment level of 5\% to 19\%[source]. This is a significantly higher enrichment than a standard \gls{lwr}, which has an enrichment level of 5\%.  As a result, we would also like to model fuel performance at different fuel enrichment levels. Along with the pebble geometry and fuel enrichment, we will also calculate fuel burn-up over an expected life cycle.      
+
+\section{Motivation}
+Current TRISO manufacturers use different fuel placements within the pebble.  Optimizing the placement of kernels within the pebble can help optimize fuel performance. Different enrichment levels are also used by the different manufactures. Because the enrichment is much higher that a standard nuclear fuel, there are additional economic, safety, and regulatory concerns with the use of TRISO fuel. With changing geometries it may be possible to change the required level of enrichment. 
+
+\section{Importance \& Relevance to Course Objectives}
+This projects outcome will enhance the performance of TRISO fuel and as a result it will enhance nuclear safety and reliability. It is relevant to the course objectives as it will require knowledge and use of MCNP. Through this project, a unique challenge in nuclear engineering will be explored and addressed. At the end of the project a professional document will be composed to explain the findings of the research.  
+
+\section{Background}
+\subsection{Fuel of the future}
+The Department of Energy has called TRISO fuel, "the most robust nuclear fuel on earth". Testing has shown that TRISO fuels can withstand temperatures up to 1,800 \degree C  \cite{DOE2019TRISO}. The ability to withstand high temperatures with little to no damage or leakage of nuclear substances is important in the event of a \gls{loca}. 
+
+\subsection{Manufacturing}
+There are multiple companies manufacturing TRISO fuel across the world. In the United States both, X-energy and Kairos manufacture TRISO. X-energy has a random fuel placement within the pebble, while pebbles from Kairos have an even distribution of kernels around the core of the pebble \cite{Impson2025}. Differences in manufacturing will lead to differences in long term results.  
+
+\subsection{Related research}
+There are a multitude of studies relating to TRISO fuel or its use in HTR. Impson \textit{et al.} \cite{Impson2025} found a relationship between the placement of the fuel kernels within the pebbles can change criticality and burn-up. Abedi \textit{et al.} modeled a pebble bed reactor and explored the use of MCNP to handle the problem of double heterogeneity \cite{Abedi2011}. Powers \textit{et al.}, Garcia-Berocal \textit{et al.}, and Maki \textit{et al.} have reviewed and studied problems related to temperature transients and high burn-up in TRISO fuel \cite{Powers2010,GarciaBerrocal2015,Maki2007}.
+
+\section{Methodology}
+%\subsection{Modeling \& Simulation}
+Models for use in MCNP will be created using Python. The first models created will be based on the information from both X-energy and Kairos. Subsequent models will have different fuel layouts. Once the models are complete all tests will be simulated in MCNP. This will create a baseline for future tests. After simulating several different fuel layouts, new fuel enrichment levels and mixtures will be tested.
+
+%\subsection{Iteration}
+ 
+
+\section{Major Outcomes \& Deliverables}
+
+
+\begin{enumerate}[series=outerlist,topsep=0pt,itemsep=-0.5ex,partopsep=1ex,parsep=1ex,label=\textbf{Workscope \arabic* --},align=left]
+    \item\textbf{Create new geometries.} 
+        \begin{enumerate}[series=innerlist,topsep=3pt,itemsep=1.5ex,partopsep=1ex,parsep=-1ex,label=\textit{Task \Roman*.},labelsep=2.5ex,align=left]
+            \item{Create a python code to quickly place the desired number of fuel kernels.}
+            \item{Use the python code to create several geometries to test in MCNP.}
+        \end{enumerate}
+\end{enumerate}
+
+\begin{enumerate}[series=milestone,topsep=0pt,itemsep=-0.5ex,partopsep=1ex,parsep=1ex,label=\textbf{\textit{Milestone \arabic*.}},align=left]
+    \item\textit{Have several working geometries to simulate in MCNP.}
+\end{enumerate}
+
+
+\begin{enumerate}[resume=outerlist,topsep=0pt,itemsep=-0.5ex,partopsep=1ex,parsep=1ex,label=\textbf{Workscope \arabic* --},align=left]
+    \item\textbf{Simulate the new geometries in MCNP.}
+        \begin{enumerate}[resume=innerlist,topsep=3pt,itemsep=1.5ex,partopsep=1ex,parsep=-1ex,label=\textit{Task \Roman*.},labelsep=2.5ex,align=left]
+            \item\textit{}
+                \begin{enumerate*}[topsep=0pt,itemsep=-0.5ex,partopsep=1ex,parsep=1ex,label=(\arabic*)]
+                    \item Create a grid to model part of a Pebble Bed Reactor.
+                    \item Test for $k_\infty$  on initial placement.
+                \end{enumerate*}
+            \item\textit{}
+                \begin{enumerate*}[topsep=0pt,itemsep=-0.5ex,partopsep=1ex,parsep=1ex,label=(\arabic*)]
+                    \item Use Uran card in MCNP for small movement in pebbles.
+                    \item Recalculate for $k_\infty$.
+                \end{enumerate*}
+        \end{enumerate}
+\end{enumerate}
+
+\begin{enumerate}[resume=milestone,topsep=0pt,itemsep=-0.5ex,partopsep=1ex,parsep=1ex,label=\textbf{\textit{Milestone \arabic*.}},align=left]
+    \item\textit{Have a $k_\infty$.} for all geometries
+\end{enumerate}
+
+
+\begin{enumerate}[resume=outerlist,topsep=0pt,itemsep=-0.5ex,partopsep=1ex,parsep=1ex,label=\textbf{Workscope \arabic* --},align=left]
+    \item\textbf{Calculate the fuel burn-up over expected fuel cycles.}
+        \begin{enumerate}[resume=innerlist,topsep=3pt,itemsep=1.5ex,partopsep=1ex,parsep=-1ex,label=\textit{Task \Roman*.},labelsep=2.5ex,align=left]
+            \item\textit{}
+                \begin{enumerate*}[topsep=0pt,itemsep=-0.5ex,partopsep=1ex,parsep=1ex,label=(\arabic*)]
+                    \item Select the geometries with the highest $k_\infty$ values.
+                    \item Run built in MCNP function to calculate the fuel burn-up.
+                \end{enumerate*}
+            \item\textit{}
+                \begin{enumerate*}[topsep=0pt,itemsep=-0.5ex,partopsep=1ex,parsep=1ex,label=(\arabic*)]
+                    \item Graph all calculations.
+                    %\item .
+                    %\item .
+                    %\item .
+                \end{enumerate*}
+        \end{enumerate}
+\end{enumerate}
+
+\begin{enumerate}[resume=milestone,topsep=0pt,itemsep=-0.5ex,partopsep=1ex,parsep=1ex,label=\textbf{\textit{Milestone \arabic*.}},align=left]
+    \item\textit{Have all calculations and simulations completed.}
+\end{enumerate}
+
+
+\begin{enumerate}[resume=outerlist,topsep=0pt,itemsep=-0.5ex,partopsep=1ex,parsep=1ex,label=\textbf{Workscope \arabic* -},align=left]
+    \item\textbf{Crosscutting discussions \& Follow on activities.} 
+        \begin{enumerate}[resume=innerlist,topsep=3pt,itemsep=1.5ex,partopsep=1ex,parsep=-1ex,label=\textit{Task \Roman*.},labelsep=2.5ex,align=left]
+            \item\textit{Identify lessons learned.}
+                \begin{enumerate*}[topsep=0pt,itemsep=-0.5ex,partopsep=1ex,parsep=1ex,label=(\arabic*)]
+                    \item Identify the effect of different geometries and enrichment levels on TRISO fuel.
+                \end{enumerate*}
+            \item\textit{Develop future work.}
+                \begin{enumerate*}[topsep=0pt,itemsep=-0.5ex,partopsep=1ex,parsep=1ex,label=(\arabic*)]
+                    \item Explore new geometries.
+                    \item Model a full reactor instead of just a small section. 
+                    %\item . 
+                    %\item .
+                \end{enumerate*}
+            \item\textit{Reproducibility \& Validation}.
+                \begin{enumerate*}[topsep=0pt,itemsep=-0.5ex,partopsep=1ex,parsep=1ex,label=(\arabic*)]
+                   \item Reproducibility -- Compare to tests that others have done.
+                   \item Validation -- Perform testing with a national laboratory.
+                \end{enumerate*}
+        \end{enumerate}
+\end{enumerate}
+
+\begin{enumerate}[resume=milestone,topsep=0pt,itemsep=-0.5ex,partopsep=1ex,parsep=1ex,label=\textbf{\textit{Milestone \arabic*.}},align=left]
+    \item\textit{Apply lessons learned for future research and engage colleagues in new collaborations.}
+\end{enumerate}
+
+
+\section{Contribution to Advancing State of the Art}
+This project will advance the state-of-the-art in nuclear fuel cycle analysis by --
+\begin{enumerate*}[topsep=0pt,itemsep=-0.5ex,partopsep=1ex,parsep=1ex,label=(\arabic*)]
+    \item Exploring TRISO fuel geometries; 
+    \item Exploring TRISO enrichment possibilities;
+    \item Exploring the affects of geometry and enrichment on TRISO fuel.
+\end{enumerate*}
+
+
+\section{\textbf{Timeframe for Execution}}
+%\tagpdfsetup{table/header-rows=1}
+\begin{longtable}{|L{0.17\linewidth}|c|c|c|c|c|}
+        \caption{Project Timeline}
+        \label{tab-timeline}
+        \\
+        \hline
+        \multicolumn{1}{|c|}{\textbf{TASKS}}& 
+        \textbf{AUG}& 
+        \textbf{SEP}& 
+        \textbf{OCT}& 
+        \textbf{NOV}& 
+        \textbf{DEC}
+        \\
+        \hline
+        \endfirsthead
+        I. Write a python code
+        &
+        & 
+        &\x 
+        & 
+        & 
+        \\
+        \hline
+        II. Create geometries
+        &
+        & 
+        &\x 
+        & 
+        & 
+        \\
+        \hline
+        III. Calculate $k_\infty$ 
+        & 
+        & 
+        &\x 
+        & 
+        & 
+        \\
+        \hline
+        IV. Recalculate $k_\infty$
+        &
+        & 
+        & 
+        &\x 
+        & 
+        \\
+        \hline
+        V. Calculate burn-up 
+        & 
+        & 
+        & 
+        &\x 
+        & 
+        \\
+        \hline
+        VI. Graph all calculations
+        &
+        & 
+        & 
+        &
+        & \x
+        \\
+        \hline
+        VII. Identify lessons learned
+        & 
+        & 
+        & 
+        & 
+        &\x 
+        \\
+        \hline
+\end{longtable}
+
+
+\newpage
+
+
+%%%%% header and footer
+\pagestyle{fancyplain}
+\fancyhf{} %clear header and footer 
+\renewcommand{\headrulewidth}{0pt} %set line thickness in header; uncomment as is to remove line
+\rfoot{\fancyplain{}{\thepage}}
+\nolinenumbers
+%%%%%
+
+
+%\bibliographystyle{nsf}
+%\setlength{\bibhang}{0pt}
+%\bibliography{references}
+
+
+\newpage
+
+
+\begin{appendices}
+\bibliographystyle{ieeetr}
+\bibliography{references}
+
+%%%%% formatting
+    \renewcommand{\thesection}{\Roman{section}}
+%%%%%
+
+
+\newpage
+
+
+    \section{Acronyms}
+    \printnoidxglossary[title={}]
+
+
+\end{appendices}
+
+
+%wrap figure around text
+%move to wherever in the text 
+%{l} fixes it on the left margin
+%{L} floats
+%\begin{wrapfigure}{l}{0.x\textwidth}
+%       \includegraphics[width=0.(x-2)\textwidth]{}
+%    \caption{}
+%    \label{fig-}
+%\end{wrapfigure}
+
+
+\end{document}

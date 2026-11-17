@@ -1,0 +1,748 @@
+%%%%%
+%@TheDoctorRAB
+%%%%%
+%
+%%%%%
+%standard report format for journal papers
+%%%%%
+%
+%%%%%
+%PDF tagging accessible file
+%compile with pdflatex
+%run $show-pdf-tags --xml filename.pdf
+%%%%%
+%
+%%%%%
+%REFERENCES
+%neup.bst - numbered citations in order of appearance, short author list with et al in reference section
+%nsf.bst - numbered citations in order of appearance, full author list in references section
+%standard.bst - citations with author last name with et al for more than 2 authors; full author list in references section
+%ans.bst is for ANS only. 
+%
+%author = {Lastname, Firstname and Lastname, Firstname and Lastname, Firstname} for all bst formats
+%bst renders the author list itself
+%
+%author = {{Nuclear Regulatory Commission}} if the author is an organization, institution, etc., and not people
+%
+%title = {{}} for all
+%
+%for all - use \citep{-} - [1] or (Borrelli, 2021) in the text
+%standard.bst \cite{-} - Borrelli (2021) in the text
+%standard.bst lists references alphabetically
+%the rest list numerically
+%%%%%
+
+
+%%%%% enable tagging for accessibility
+\DocumentMetadata{
+    tagging=on,
+    check-tagging-status,
+    pdfversion=2.0,
+    pdfstandard=ua-2,
+    lang=en-US,
+    debug={log=all},
+    testphase={latest,tagpdf},
+    tagging-setup={math/setup={mathml-AF,mathml-SE}}
+}
+\tagpdfsetup{math/alt/use}
+%%%%%
+
+
+%%%%% general 
+\documentclass[11pt,a4paper]{article}
+\usepackage[lmargin=1in,rmargin=1in,tmargin=1in,bmargin=1in]{geometry}
+\usepackage[pagewise]{lineno} %linenumbering restarts each page
+%\usepackage[running]{lineno} %linenumbering continuous
+\usepackage{mmap} %helps make pdfs copy and paste
+\usepackage{setspace}
+\usepackage{ulem} %strikethrough - do not \sout{\cite{}}
+\usepackage[pdftex,dvipsnames]{xcolor,colortbl} %change font color
+\usepackage{graphicx}
+\usepackage{tablefootnote}
+\usepackage{footnotehyper}
+\usepackage{float}
+%\usepackage{mypythonhighlight,verbatim}
+%\usepackage{subfig}
+\usepackage[yyyymmdd]{datetime} %date format
+\renewcommand{\dateseparator}{.}
+%\graphicspath{{$TEXIMG/}} %path to graphics
+\setcounter{secnumdepth}{5} %set subsection to nth level
+\usepackage{needspace}
+\usepackage[stable,hang,flushmargin]{footmisc} %footnotes in section titles and no indent; standard.bst
+\usepackage[inline]{enumitem} %https://www.tug.org/texlive//Contents/live/texmf-dist/doc/latex-dev/latex-lab/latex-lab-enumitem.pdf
+\usepackage{boldline}
+\usepackage{makecell}
+\usepackage{booktabs}
+\usepackage{amssymb}
+\usepackage{gensymb}
+\usepackage{amsmath,nicefrac}
+\usepackage{physics}
+\usepackage{lscape}
+\usepackage{array}
+\usepackage{chngcntr}
+\usepackage{sectsty}
+\usepackage{textcomp}
+\usepackage{lastpage}
+\usepackage{xargs} %for \newcommandx
+\usepackage[colorinlistoftodos,prependcaption,textsize=tiny]{todonotes} %makes colored boxes for commenting
+\usepackage{soul}
+\usepackage{color}
+\usepackage{marginnote}
+\usepackage[figure,table]{totalcount}
+\usepackage{parskip}
+%%%%%
+
+
+%%%%% links and tags
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=blue,
+    pdftitle={Homework},
+    pdfauthor={R. A. Borrelli},
+    pdfkeywords={homework},
+    pdflanguage={en-US},
+    pdfsubject={homework},
+    pdfdisplaydoctitle=true 
+} 
+\usepackage[capitalise]{cleveref} %must be loaded after hyperref
+%%%%%
+
+
+%%%%% tikz
+\usepackage{pgf}
+\usepackage{tikz} % required for drawing custom shapes
+\usetikzlibrary{shapes,arrows,automata,trees}
+%%%%%
+
+
+%%%%% fonts
+\usepackage{times}
+%arial - uncomment next two lines
+%\usepackage{helvet}
+%\renewcommand{\familydefault}{\sfdefault}
+%%%%%
+
+
+%%%%% references
+%\usepackage[round,semicolon]{natbib} %for (Borrelli 2021; Clooney 2019) - standard.bst 
+\usepackage[numbers,sort&compress]{natbib} %for [1-3] - nsf.bst, neup.bst
+\setlength{\bibsep}{7pt} %sets space between references
+%\renewcommand{\bibsection}{} %suppresses large 'references' heading
+%\renewcommand\bibpreamble{\vspace{\baselineskip}} %sets spacing after heading if not using default references heading
+%%%%%
+
+
+%%%%% tables and figures
+\usepackage{longtable} %need to put label at top under caption then \\ - use spacing
+\usepackage{tablefootnote}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{tabto} %general tabbed spacing
+\usepackage{pdfpages}
+\usepackage{wrapfig} %wraps figures around text
+\setlength{\intextsep}{0.00mm}
+\setlength{\columnsep}{1.00mm}
+\usepackage[singlelinecheck=false,labelfont=bf]{caption}
+\usepackage{subcaption}
+\captionsetup[table]{justification=centering,skip=5pt,labelformat={default},labelsep=period,name={Table}} %sets a space after table caption
+\captionsetup[figure]{justification=justified,skip=5pt,labelformat={default},labelsep=period,name={Figure}} %sets space above caption, 'figure' format
+\captionsetup[wrapfigure]{justification=centering,aboveskip=0pt,belowskip=0pt,labelformat={default},labelsep=period,name={Fig.}} %sets space above caption, 'figure' format
+\captionsetup[wraptable]{justification=centering,aboveskip=0pt,belowskip=0pt,labelformat={default},labelsep=period,name={Table}} %sets space above caption, 'figure' format
+%%%%%
+
+
+%%%%% watermark
+%\usepackage[firstpage,vpos=0.63\paperheight]{draftwatermark}
+%\SetWatermarkText{\shortstack{DRAFT\\do not distribute}}
+%\SetWatermarkScale{0.20}
+%%%%%
+
+
+%%%%% cross referencing files
+%\usepackage{xr} %for revisions - will cross reference from one file to here
+%\externaldocument{/path/to/auxfilename} %aux file needed
+%%%%%
+
+
+%%%%% toc and glossaries
+\usepackage[toc,title]{appendix}
+\usepackage[acronym,nomain,nonumberlist]{glossaries}
+\makenoidxglossaries
+%do not load titlesec,titletoc
+%%%%%
+
+
+%%%%% editing
+\newcommand{\edit}[1]{\textcolor{blue}{#1}} %shortcut for changing font color on revised text
+\newcommand{\fn}[1]{\footnote{#1}} %shortcut for footnote tag
+\newcommand*\sq{\mathbin{\vcenter{\hbox{\rule{.3ex}{.3ex}}}}} %makes a small square as a separator $\sq$
+%\newcommand{\sk}[1]{\sout{#1}} %shortcut for default strikethrough - do not sk through citep
+\newcommand\sk{\bgroup\markoverwith{\textcolor{red}{\rule[0.5ex]{1pt}{1pt}}}\ULon} %strikethrough with red line; not in \section{}
+%\st{} does strikethrough using soul package but does not like acronyms
+\newcommand{\blucell}{\cellcolor{aliceblue}} %use to shade in table cell
+\newcommand{\grycekk}{\cellcolor{lightgray}} %use to shade in table cell
+\newcommand{\whicell}{\cellcolor{antiquewhite}} %use to shade in table cell
+%%%%%
+
+
+%%%%% colors
+%http://latexcolor.com/
+%https://en.wikibooks.org/wiki/LaTeX/Colors#:~:text=black%2C%20blue%2C%20brown%2C%20cyan,be%20available%20on%20all%20systems.
+\definecolor{aliceblue}{rgb}{0.94, 0.97, 1.0}
+\definecolor{antiquewhite}{rgb}{0.98, 0.92, 0.84}
+\definecolor{lightmauve}{rgb}{0.86, 0.82, 1.0}
+\definecolor{brilliantlavender}{rgb}{0.96, 0.73, 1.0}
+\definecolor{brandeisblue}{rgb}{0.0, 0.44, 1.0}
+\definecolor{darkmidnightblue}{rgb}{0.0, 0.2, 0.4}
+
+\newcommand{\x}{\cellcolor{aliceblue}} %use to shade in table cell
+\newcommand{\y}{\cellcolor{lightgray}} %use to shade in table cell
+\newcommand{\z}{\cellcolor{antiquewhite}} %use to shade in table cell
+%%%%%
+
+
+%%%%% acronyms
+\newcommand{\acf}{\acrfull} %full acronym
+\newcommand{\acl}{\acrlong} %long acronym
+\newcommand{\acs}{\acrshort} %short acronym
+
+\newcommand{\acfp}{\acrfullpl} %full acronym plural
+\newcommand{\aclp}{\acrlongpl} %long acronym plural
+\newcommand{\acsp}{\acrshortpl} %short acronym plural
+%%%%%
+
+
+%%%%% todonotes
+\newcommandx{\cmt}[2][1=]{\todo[author=\textbf{STRUCTURE},tickmarkheight=0.15cm,linecolor=red,backgroundcolor=red!25,bordercolor=black,#1]{#2}}
+\newcommandx{\con}[2][1=]{\todo[author=\textbf{CONTENT},tickmarkheight=0.15cm,linecolor=brilliantlavender,backgroundcolor=brilliantlavender,bordercolor=black,#1]{#2}}
+\newcommandx{\rab}[2][1=]{\todo[noline,author=\textbf{RAB},backgroundcolor=Plum!25,bordercolor=black,#1]{#2}}
+
+
+%\newcommandx{\jon}[2][1=]{\todo[noline,author=\textbf{ATTN: Johnson},backgroundcolor=blue!25,bordercolor=black,#1]{#2}}
+%\newcommandx{\han}[2][1=]{\todo[noline,author=\textbf{ATTN: Haney},backgroundcolor=OliveGreen!25,bordercolor=black,#1]{#2}}
+%\newcommandx{\rab}[2][1=]{\todo[author=\textbf{RAB},tickmarkheight=0.15cm,linecolor=Plum,backgroundcolor=Plum!25,bordercolor=black,#1]{#2}}
+%\newcommandx{\han}[2][1=]{\todo[author=\textbf{ATTN: Haney},tickmarkheight=0.15cm,linecolor=OliveGreen,backgroundcolor=OliveGreen!25,bordercolor=OliveGreen,#1]{#2}}
+%\newcommandx{\jon}[2][1=]{\todo[author=\textbf{ATTN: Johnson},tickmarkheight=0.15cm,linecolor=blue,backgroundcolor=blue!25,bordercolor=blue,#1]{#2}}
+
+
+% highlighting 
+\DeclareRobustCommand{\hlc}[1]{{\sethlcolor{LimeGreen}\hl{#1}}}
+\makeatletter
+    \if@todonotes@disabled
+    \newcommand{\hlh}[2]{#1}
+    \else
+    \newcommand{\hlh}[2]{\han{#2}\hlc{#1}}
+    \fi
+    \makeatother
+
+\DeclareRobustCommand{\hld}[1]{{\sethlcolor{CornflowerBlue}\hl{#1}}}
+\makeatletter
+    \if@todonotes@disabled
+    \newcommand{\hlj}[2]{#1}
+    \else
+    \newcommand{\hlj}[2]{\jon{#2}\hld{#1}}
+    \fi
+    \makeatother
+
+\DeclareRobustCommand{\hlf}[1]{{\sethlcolor{lightmauve}\hl{#1}}}
+\makeatletter
+    \if@todonotes@disabled
+    \newcommand{\hlb}[2]{#1}
+    \else
+    \newcommand{\hlb}[2]{\rab{#2}\hlf{#1}}
+    \fi
+    \makeatother
+%%%%%
+
+
+%%%%% table alignments
+\newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}m{#1}} %uses \raggedright with m,p{} in table column
+\newcolumntype{C}[1]{>{\centering\let\newline\\\arraybackslash\hspace{0pt}}m{#1}} %uses \raggedright with m,p{} in table column
+\newcolumntype{R}[1]{>{\raggedleft\let\newline\\\arraybackslash\hspace{0pt}}m{#1}} %uses \raggedright with m,p{} in table column
+%%%%%
+
+
+%%%%% table contents
+\makeatletter
+\renewcommand\tableofcontents{%
+    \@starttoc{toc}%
+}
+\makeatother
+
+\makeatletter
+\renewcommand\listoffigures{%
+    \@starttoc{lof}%
+}
+\makeatother
+
+\makeatletter
+\renewcommand\listoftables{%
+    \@starttoc{lot}%
+}
+\makeatother
+
+\makeatletter
+\newcommand*\ftp{\fontsize{16.5}{17.5}\selectfont}
+\makeatother
+%%%%%
+
+
+%%%%% header and footer
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{} %move page number to bottom right
+%\renewcommand{\headrulewidth}{0pt} %turn off line in header
+\lhead{\scriptsize NE585}
+\chead{\scriptsize \textit{Project 3 -- Front end of the nuclear fuel cycle}}
+\rhead{\scriptsize \today}
+\rfoot{\thepage}
+%%%%%
+
+
+%%%%% acronyms
+\input{$ACRONYM/acronyms}
+%\input{../acronyms/acronyms}
+%%%%%
+
+
+\begin{document}
+
+\begin{titlepage}
+    \title{
+        NE585 -- Nuclear fuel cycle analysis\\
+        Project 3 -- Front end of the nuclear fuel cycle\\
+    }
+    \author{
+        Conner Skousen
+        \\ \\ \\
+        University of Idaho $\sq$ Idaho Falls Center for Higher Education
+        \\ \\
+        Nuclear Engineering and Industrial Management Department
+        \\ \\ \\
+        skou7625@vandals.uidaho.edu
+    }
+\clearpage %not have page number on title page
+\maketitle
+\vspace*{\fill}
+\begin{flushright}{
+        Total -- 200
+}
+\end{flushright}
+\thispagestyle{empty} %start with page number 1 on second page
+\end{titlepage}
+
+
+\section*{Preface}
+Refer to these references to start for aqueous reprocessing --
+\begin{enumerate}
+    \item\href{https://piazza.com/class_profile/get_resource/mcf5xaxnhxh5qs/mcf5yw70pmh7c6}{Countercurrent equilibrium extraction -- Benedict book excerpt}
+    \item\href{https://piazza.com/class_profile/get_resource/ll13mxo3tb15l/ll2oqtgzlro4jr}{Nuclear fuel reprocessing report}
+    \item\href{https://piazza.com/class_profile/get_resource/ll13mxo3tb15l/ll2oqumeord4pf}{Principles of stagewise separation process calculations report}
+    \item\href{https://youtu.be/HGwHLaPhw30}{Liquid-liquid extraction example video problem I}
+    \item\href{https://youtu.be/vK8XGYwnZv4}{Liquid-liquid extraction example video problem II}
+\end{enumerate}
+
+
+Use standard assumptions --
+\begin{itemize}
+    \item Constant distribution coefficient
+    \item Complete mixing
+    \item Fresh solvent
+\end{itemize}
+
+
+\textit{Required for full credit -- } In problems 3 -- 8, please address how the solution will affect the engineering design of a commercial scale PUREX facility. 
+
+\newpage
+
+\section{Volume flow -- 10)}
+Derive an expression for $\frac{F}{P}$ and $\frac{W}{P}$ explicitly in terms of $x_F, \; x_P, \; x_W$.
+
+\begin{equation}
+    F=P+W
+\end{equation}
+\begin{equation}
+    Fx_F=Px_p+Wx_w
+\end{equation}
+Using Equations 1 and 2, we find: 
+
+\begin{equation}
+    \frac{F}{P}=\frac{x_p-x_w}{x_f-x_w}
+\end{equation}
+
+\begin{equation}
+    \frac{W}{P}=\frac{x_p-x_f}{x_f-x_w}
+\end{equation}
+
+
+\newpage
+
+
+\section{SWU -- 10)}
+Plot $\frac{SWU}{P}$ and $\frac{SWU}{F}$ as a function of $x_P$. There is an interesting implication(s) of this curve, which we talked about, in terms of the JPCOA. What is it? Note that medical isotopes require $x_P = 0.20$.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Graph.pdf}
+    %\caption{This is the caption for my graph.}
+    %\label{fig:my_graph}
+\end{figure}
+
+
+
+
+
+
+
+\newpage
+
+
+\section{Extract concentration -- (20)}
+Prove that the extract concentration ($y_N$) can be expressed as -
+\begin{equation}
+    y_N = \frac{\beta^N - 1}{\beta - 1}(Dx_1 - y_0)+ y_0.
+\end{equation}
+Start with the material balance equation for the portion below stage $n$ and the equilibrium relation:
+\begin{equation}
+   y_{n-1} - y_0 = \frac{F}{E} (x_n - x_1) 
+\end{equation}
+\begin{equation}
+     y_n = D_n x_n
+\end{equation}
+Where $D_n$ is the distribution coefficient at the $n$th stage. We will assume it is constant for every stage.
+Using equations 6 and 7, and adding the extraction factor $\beta$ we find:
+\begin{equation}
+    y_n = \beta (y_{n-1} - y_0) + Dx_1
+\end{equation}
+where
+\begin{equation}
+    \beta = \frac{DE}{F}
+\end{equation}
+After solving for the $N$th stage we find:
+\begin{equation}
+    y_N = S D x_1 -(S-1)y_0
+\end{equation}
+where
+\begin{equation}
+    S = \sum_{k=0}^{N-1} \beta^k
+\end{equation}
+After simplifying we have:
+\begin{equation}
+    y_N = \frac{\beta^N - 1}{\beta - 1}(Dx_1 - y_0)+ y_0.
+\end{equation}
+\newpage
+
+
+\section{Material balance -- (20)}
+Now eliminate $x_1$ by applying an ‘overall material balance’ to the above expression; i.e., a material balance on stage 1 and stage N.
+
+An overall material balance can use equation 6 to solve for $x_1$. 
+\begin{equation}
+    x_1 = x^F - \frac{E}{F} (y_N - y_0)
+\end{equation}
+$x_1$ can then be plugged into equation 12.
+\begin{equation}
+    y_n = \frac{\beta^N - 1}{\beta - 1}\left(D\left(x^F - \frac{E}{F} (y_N - y_0)\right) - y_0\right) + y_0
+\end{equation}
+Simplifying results in:
+\begin{equation}
+    y_n = \frac{\beta^N - 1}{\beta^{N+1} - 1}\left(D x^F + y_0\right) + y_0
+\end{equation}
+
+
+\newpage
+
+
+\section{Extraction factor -- (20)}
+Finally, using the definition of fractional recovery of the extractable component ($\rho$) and extraction factor ($\beta$), into the result from (4) above, and eliminate $y_N$.
+\begin{equation}
+    \rho = \frac{E y_n}{F x^F}
+\end{equation}
+Solve equation 16 for $y_N$ and insert into equation 15:
+\begin{equation}
+    \frac{\rho F x^F}{E} = \frac{\beta^N - 1}{\beta^{N+1} - 1}\left(D x^F + y_0\right) + y_0
+\end{equation}
+Using equation 9, solving for $\rho$ and simplifying results in:
+\begin{equation}
+    \rho = \frac{\beta^N - 1}{\beta^{N+1} - 1}\left(\beta + \frac{y_0 \beta^{N+1}}{D x^F}\right)
+\end{equation}
+
+
+
+\newpage
+
+
+\section{Decontamination factor -- (20)}
+Derive the contamination factor ($f_{AB}$) based on the result in (5) for both $y_0 = 0$ and $y_0 \neq 0$. What does the decontamination factor actually mean? How does the efficiency compare if $y_0 = 0$ or $y_0 \neq 0$?
+\begin{equation}
+    f_{AB} \equiv \frac{\rho_A}{\rho_B}
+\end{equation}
+for $y = 0$
+\begin{equation}
+    f_{AB} = \frac{\beta_A}{\beta_B} \left(\frac{\beta^N_A -1}{\beta^N_B -1}\right)\left(\frac{\beta^{N+1}_B - 1}{\beta^{N+1}_A - 1}\right)
+\end{equation}
+for $y \not= 0$
+\begin{equation}
+    f_{AB} = \frac{\beta_A}{\beta_B} \left(\frac{\beta^N_A -1}{\beta^N_B -1}\right)\left(\frac{\beta^{N+1}_B - 1}{\beta^{N+1}_A - 1}\right)
+    \left(\frac{D x^F + y_0 \beta^N_A}{D x^F + y_0 \beta^N_B}\right)
+\end{equation}
+
+
+\newpage
+
+
+\section{Maximum decontamination factor -- (25)}
+\begin{enumerate}
+    \item Consider a multistage extraction system with two extractable components. What is the theoretical maximum for the decontamination factor? (\textit{Assume $y_0 = 0$}.)
+
+    \begin{itemize}
+        \item$\beta_A > 1, \quad \beta_B > 1$
+        \item$\beta_A > 1, \quad \beta_B < 1$
+        \item$\beta_A < 1, \quad \beta_B > 1$
+        \item$\beta_A < 1, \quad \beta_B < 1$
+    \end{itemize}
+The largest theoretical maximum is when $\beta_A > 1$ and $\beta_B < 1$.
+    \item Then, if the extraction factor for U is 5 and for Tc is 0.01. What is the decontamination factor? What does it physically mean?
+\end{enumerate}
+The decontamination factor for U and Tc is dependant on how many stages($N$) there are in the system.
+for $N = 2$ the decontamination factor ($f_{UTc}) = 96.78$. As $N \to \infty$ with $\beta_A > 1$ and $\beta_B < 1$ we can derive this equation:
+
+\begin{equation}
+    f_{AB} = \frac{1}{\beta_B}
+\end{equation}
+So the max theoretical decontamination factor for U and Tc is $f_{UTc} = 100$.
+This physically mean that the Uranium will be 100 times cleaner that it was at the start but there will 
+always be a trace amount of Tc in the solution no matter how many stages are added. 
+
+
+
+\newpage
+
+
+\section{Extraction limit -- (25)}
+Show \textit{with math} that for an extraction factor less than unity, complete extraction is impossible, even if an infinite number of stages is available. When (or would) there be a case where the extraction factor would be less than unity?
+
+As shown in equation (22) it is impossible to completely extract the Tc even with an infinite number of stages. 
+To prove this we can take the limit of $\rho$ for each substance as $N \to \infty$. 
+\begin{equation}
+    \lim_{N \to \infty} \beta \left(\frac{\beta^N -1}{\beta^{N+1} - 1}\right)
+\end{equation}
+First, we will solve for substance A
+with the knowledge that $\beta_A > 1$. Equation (23) can be rearranged so that
+\begin{equation}
+    \lim_{N \to \infty}\frac{1-\beta^{-N}_A}{1-\beta^{-N-1}_A}
+\end{equation}
+We find that $\lim_{N \to \infty}\frac{1-\beta^{-N}_A}{1-\beta^{-N-1}_A} = 1$
+
+For substance B, $\beta_B < 1$, so we don't have to rearrange equation (23).
+\begin{equation}
+    \lim_{N \to \infty} \beta_B \left(\frac{\beta^N_B -1}{\beta^{N+1}_B - 1}\right)
+\end{equation}
+We find that $\lim_{N \to \infty} \beta_B \left(\frac{\beta^N_B -1}{\beta^{N+1}_B - 1}\right) = \beta_B$
+Putting these answers into equation (19) we find:
+\begin{equation}
+    \lim_{N \to \infty}f_{AB} = \frac{1}{\beta_B}
+\end{equation}
+\newpage
+
+\section{Uranium tails -- (50)}
+How are uranium tails managed? Critically discuss this issue.
+
+Uranium tails are managed a couple of different ways. If the economics make sense
+The uranium tails will be reprocessed to extract more U-235. They waste U-238 can also
+be used to breed Pu-239. If the reprocessing is not economical or Pu-239 is not needed then
+the UF6 can be converted into $U_3O_8$ and stored in a storage facility. 
+
+
+
+\newpage
+
+\section{BONUS -- Enrichment -- (50)}
+What would be the speed and radius of a gas centrifuge that would make it equivalent to gas diffusion? What are the dimensions of the gas centrifuge? Which is better? Compute the separation factor and \textit{solve} for velocity and radius.
+
+
+
+
+
+
+
+\newpage
+
+\section{BONUS -- Cost analysis -- (50)}
+Taking the cost equation, what is the driver or limited factor for cost? What needs to happen for an enrichment plant to be profitable? What challenges are there? Feel free to make graph(s).
+
+\begin{equation}
+    c_P = [V_P - V_F - (x_P-x_F) \frac{V_F-V_W}{x_f-x_w}] c_S + (\frac{x_P-x_W}{x_F-x_w}) c_F
+\end{equation}
+
+\begin{enumerate}
+    \item[]$c_P$ = enriched U price
+    \item[]$c_S$ = SWU price
+    \item[]$c_F$ = natural uranium price
+    \item[]$V_i = V(x_i)$; i.e., value function
+\end{enumerate}
+
+
+
+
+
+%%%%% header and footer
+\pagestyle{fancyplain}
+\fancyhf{} %clear header and footer 
+\renewcommand{\headrulewidth}{0pt} %set line thickness in header; uncomment as is to remove line
+\rfoot{\fancyplain{}{\thepage}}
+\nolinenumbers
+%%%%%
+
+
+%%%%%%% citations
+%
+%%% make sure $BIBREF contains the path to each bib file in .bashrc
+%%% make sure Overleaf has the latexmkrc pointing to where the bib and bst are located
+%
+%\bibliographystyle{nsf}
+%\setlength{\bibhang}{0pt}
+%\bibliography{
+%}
+%
+%%%%%%%
+
+
+\section*{Tables}
+
+{%
+\let\oldnumberline\numberline%
+\renewcommand{\numberline}{\tablename~\oldnumberline}%
+\listoftables%
+}
+
+
+\newpage
+
+
+%\tagpdfsetup{table/header-rows=1}
+%\begin{longtable}{|c|c|}
+%        \caption{Average counts for unknown radioactive sample}
+%        \label{tab-half-life}
+%        \\
+%        \hline
+%        \textbf{Time (s)}& 
+%        \textbf{Counts per second (cps)}
+%        \\
+%        \hline
+%        \endfirsthead
+%        0
+%        &1000
+%        \\
+%        30
+%        &856.7
+%        \\
+%        60
+%        &734.0
+%        \\
+%        90
+%        &628.8
+%        \\
+%        120
+%        &538.8
+%        \\
+%        150
+%        &461.6
+%        \\
+%        180
+%        &395.4
+%        \\
+%        210
+%        &338.8
+%        \\
+%        240
+%        &290.3
+%        \\
+%        270
+%        &248.7
+%        \\
+%        300
+%        &213.0
+%        \\
+%        330
+%        &182.5
+%        \\
+%        360
+%        &156.4
+%        \\
+%        390
+%        &134.0
+%        \\
+%        420
+%        &114.8
+%        \\
+%        450
+%        &98.3
+%        \\
+%        480
+%        &84.2
+%        \\
+%        510
+%        &72.2
+%        \\
+%        540
+%        &61.8
+%        \\
+%        570
+%        &53.0
+%        \\
+%        600
+%        &45.4
+%        \\
+%        \hline
+%\end{longtable}
+
+
+\newpage
+
+
+\section*{Figures}
+
+{%
+\let\oldnumberline\numberline%
+\renewcommand{\numberline}{\figurename~\oldnumberline}%
+\listoffigures%
+}
+
+
+\newpage
+
+
+%\begin{figure}[h!]
+%    \centering
+%    \includegraphics[width=0.X\textwidth]{filename}
+%    \caption{Descriptive caption}
+%    \label{fig-label-name}
+%\end{figure}
+
+
+\begin{appendices}
+
+
+%%%%% formatting
+    \renewcommand{\thesection}{\Roman{section}}
+%%%%%
+
+
+%    \section{\acs{mcp} input decks} \label{app-mcnp}
+
+
+\newpage
+
+
+    \section{Acronyms}
+    \printnoidxglossary[title={}]
+
+
+\end{appendices}
+
+
+\end{document}

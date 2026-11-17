@@ -1,0 +1,296 @@
+%%%%% general
+\documentclass[11pt,a4paper]{article}
+\usepackage[lmargin=1in,rmargin=1in,tmargin=1in,bmargin=1in]{geometry}
+\usepackage{fancyhdr}  % header and footer
+\usepackage{amssymb}   % \square
+\usepackage{appendix}  % appendices environment
+\usepackage{hyperref}  % \href links (load last)
+
+%%%%% header and footer
+\pagestyle{fancy}
+\fancyhf{} %clear header and footer
+\lhead{\scriptsize NE585}
+\chead{\scriptsize \textit{Project 5 -- Monte Carlo methods and MCNP}}
+\rhead{\scriptsize \today}
+\rfoot{\thepage}
+%%%%%
+
+
+\begin{document}
+
+\begin{titlepage}
+	\title{
+		NE585 -- Nuclear fuel cycle analysis\\
+		Project 5 -- Monte Carlo methods and MCNP\\
+	}
+	\author{
+		Name
+		\\ \\ \\
+		University of Idaho $\cdot$ Idaho Falls Center for Higher Education
+		\\ \\
+		Nuclear Engineering and Industrial Management Department
+		\\ \\ \\
+		email
+	}
+	\clearpage %not have page number on title page
+	\maketitle
+	\vspace*{\fill}
+	\begin{flushright}{
+			Total -- 420
+		}
+	\end{flushright}
+	\thispagestyle{empty} %start with page number 1 on second page
+\end{titlepage}
+
+
+\section*{Preface}
+For problems 1 -- 3 use Monte Carlo techniques to obtain the solutions.
+
+\newpage
+
+\section{Evaluating an integral I -- (30)}
+Solve for G using Monte Carlo techniques. Solve the integral analytically and graph g(x). Also plot G v N for $N = 10,\;10^2.\;10^3,\;10^4,\;10^5,\;10^6$.
+\begin{equation}
+	G = \int_0^1 g(x)dx
+\end{equation}
+
+\begin{equation}
+	g(x)=1-e^{-x}
+\end{equation}
+
+
+
+
+
+\newpage
+
+\section{Evaluating an integral II -- (30)}
+Do the same for the following function. This g(x) does not have an analytical solution. However, use a numerical solver or other technique to compare the Monte Carlo result. Graph g(x) and plot G v N.
+\begin{equation}
+	\int_0^{\frac{\pi}{2}}sin(x^2)dx
+\end{equation}
+
+
+
+
+
+\newpage
+
+\section{Approximation -- (30)}
+Approximate $\sqrt{2}$ in a similar manner to the way we approximated $\pi$. Plot the convergence.
+
+
+
+
+
+\newpage
+
+\section{Hot cell modeling -- (50)}
+Conduct a short modeling study of the metal fuel alloy for the hot cell facility using -
+\begin{itemize}
+	\item\href{https://github.com/TheDoctorRAB/mcnpx.decks/blob/master/neutron.flux/input/4_ff.alloy.inp}{4\_ff.alloy.inp (flux) code on github}
+	\item\href{https://github.com/TheDoctorRAB/mcnpx.decks/blob/master/neutron.flux/input/4d_ff.alloy.inp}{4d\_ff.alloy.inp (dose) code on github}
+\end{itemize}
+
+See also the related \href{https://www.sciencedirect.com/science/article/abs/pii/S0029549316301066}{journal paper on hot cell shielding} for more information.
+
+Apply the following procedure --
+\begin{enumerate}
+	\item Look at the original geometry in the plotter/VisEd.
+	\item Modify the facility to only include the SE and SW cells.
+	\item Use MCNP to compute the volume averaged (F4) flux tallies for the SE cell and SW cell.
+	\item Use a neutron emission rate of of $1.1 \times 10^7 \; n/s/g$ for 24 grams of material.
+	\item Increase NPS from the original files to reduce standard error.
+	\item Start with a wall thickness of 15 cm using the material already included in the deck. It is a form of borated concrete that is common to these kinds of facilities. Increase the wall thickness until the dose rate falls below $1 \; \mu Sv/h$ and the relative flux falls below 0.01. \textit{There seems to be some issues with dose card IC = 10. Appendix F should have a fix. Try to see if it will work.}
+	\item Plot dose rate v wall thickness and the relative flux v wall thickness.
+	\item Justify that the results are scientifically sound.
+\end{enumerate}
+
+\textit{Is this wall thickness reasonable? As in, could a facility be practically built like this using current engineering design techniques?}
+
+\textit{Include the MCNP file at the end in an appendix.}
+
+
+
+
+
+\newpage
+
+For the subsequent criticality models, to get full credit --
+\begin{enumerate}
+	\item Include a screenshot of the model from the VisEd/plotter.
+	\item Use finite geometries.
+	\item Design geometries that will minimize leakage. Show (as part of making the mcnp file and results; not calculating by hand) that leakage has been minimized.
+	\item For criticality, get to 3 9s or 0s (.999x, 1.000x) for the mean for full credit. Bonus for 4 9s/0s.
+	\item Report output in a table -- k, standard deviation, 95\% confidence.
+	\item Justify the results are scientifically sound.
+	\item Include the input deck in the appendix.
+\end{enumerate}
+
+
+\textbf{PROTIP -- }k can vary weird when your trying to get the critical radius to 4 or 5 decimal places. Study the KCODE parameters. You could also add more particles on KSRC, but be careful where you place them.
+
+\newpage
+
+\section{Critical mass I -- (20)}
+What is the critical mass of a bare sphere of plutonium
+\begin{enumerate}
+	\item$95.5\% \; ^{239}Pu$ and
+	\item$80\% \; ^{239}Pu$.
+\end{enumerate}
+The rest is $^{238}Pu$.
+
+\textit{Comment on the results.}
+
+
+\newpage
+
+\section{Critical mass with reflector -- (20)}
+What is the critical mass for the above, but with a thin nickel shell of 0.10 cm?
+
+
+
+
+
+\newpage
+
+\section{Critical mass II (20)}
+What is the critical mass of pure $^{239}Pu$ of a bare cylinder?
+
+
+
+
+
+\newpage
+
+For the next three problems, select 3 -- 5 typical reflector materials for each fissionable source. Make a table for each source with results from the reflectors.
+
+\newpage
+
+\section{Critical mass I -- (30)}
+Taking the bare sphere $^{239}Pu$ model, what is the `optimal' reflector that minimizes the \textit{critical mass}? Pick at least one reflector material that is `exotic'; e.g., maybe for a reactor powering a Mars Rover style robot mining on an asteroid or a moon.
+
+
+
+
+
+\newpage
+
+\section{Critical mass II -- (30)}
+Do the same for $^{235}U$.
+
+
+
+
+
+\newpage
+
+\section{Critical mass III -- (30)}
+Do the same for $^{233}U$.
+
+
+
+
+
+\newpage
+
+\section{Reflector analysis -- (30)}
+Put all the results from the reflector problems together in a table. Which reflector material is minimal and why, neutronically speaking? Check the output files for different types of neutron losses as part of the analysis. Comment on cost in the analysis of optimal material, generally estimate; no need to research specific costs.
+
+
+
+
+
+\newpage
+
+\section{Geometry challenge -- (50)}
+Three unreflected aluminum cylinders contain $U(93.2)O_2F_2$ water solutions. The inside cylinder diameter and critical height measured 20.3 cm and 41.4 cm. The aluminum container had a density of $2.71 \; g/cm^3$ and was 0.15 cm thick. The three cylinders were set in an equilateral configuration with a surface separation of 0.38 cm. The solution concentration parameters were $0.90 \; g(^{235}U)/cm^3$ with $H:^{235}U = 309$.
+
+\begin{enumerate}
+	\item It was estimated that the solution density was approximately $1.131 \; g/cm^3$ and consisted of\\ $0.0021345\;^{235}U, \; 0.00015382\;^{238}U, \; 0.33383\;O, \; 0.65930\;H, \; 0.0045756\;F \; atoms/b-cm$.
+	\item MCNP gives $k = 0.9991\pm0.0011$. \textit{Get within 15\% for full credit.}
+\end{enumerate}
+
+
+Reproduce the model to get the result. See the \href{https://piazza.com/class_profile/get_resource/mcf5xaxnhxh5qs/mgqps3ida2r4d}{MCNP neutron benchmark problems report} for guidance.
+
+
+
+
+
+\newpage
+
+\section{Critical mass IV (30)}
+Find the critical mass for a bare cylinder of 10.9\% enriched U with a density of 18.63 g/cc. Optimize the radius and height for neutronics, again based on neutron losses.
+
+
+
+
+
+\newpage
+
+\section{Critical mass V -- (20)}
+Find the minimum critical mass for an infinite graphite reflected 93.5\% enriched U sphere. Use 18.8 g/cc for the U density and just use carbon for the graphite.
+
+
+
+
+
+\newpage
+
+\section{Critical mass VI -- (20)}
+Find the critical mass of 97.67\% enriched U cube in an infinite water reflector. Use a density of 18.794 g/cc.
+
+
+
+
+
+%%%%% header and footer for the back matter
+\clearpage
+\fancyhf{} %clear header and footer
+\renewcommand{\headrulewidth}{0pt} %no line in header
+\rfoot{\thepage}
+%%%%%
+
+
+\newpage
+
+
+\section*{Tables}
+
+ {%
+  \let\oldnumberline\numberline%
+  \renewcommand{\numberline}{\tablename~\oldnumberline}%
+  \listoftables%
+ }
+
+
+\newpage
+
+
+\section*{Figures}
+
+ {%
+  \let\oldnumberline\numberline%
+  \renewcommand{\numberline}{\figurename~\oldnumberline}%
+  \listoffigures%
+ }
+
+
+\newpage
+
+
+\begin{appendices}
+
+	\renewcommand{\thesection}{\Roman{section}}
+
+	% Add each MCNP input deck here, for example:
+	% \section{Hot cell input deck}
+	% \begin{verbatim}
+	% ...paste deck here...
+	% \end{verbatim}
+
+\end{appendices}
+
+
+\end{document}

@@ -1,0 +1,24 @@
+Plutonium
+c Cell Cards
+10  100  -19.836  -1      imp:n=1
+20  200  -8.908    1  -2  imp:n=1
+30  0              2      imp:n=0
+
+c Surface Cards
+1  so  4.9188
+2  so  5.0188
+
+c Data Cards
+c Material Cards
+m100  94239  0.955
+      94238  0.045
+c
+m200  28058.00c  0.68077
+      28060.00c  0.26223 
+      28061.00c  0.01140 
+      28062.00c  0.03634 
+      28064.00c  0.00926  
+c
+c Source Cards
+kcode  100000  1.0  50  500 
+ksrc   0  0  0

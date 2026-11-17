@@ -1,0 +1,6 @@
+*.h5
+runtp*
+build/
+*.aux
+*.log
+*.synctex.gz
