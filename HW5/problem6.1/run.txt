@@ -1,0 +1,13 @@
+Iteration: 1; Guess of 2.00e+00 produced a keff of 0.44161 +/- 0.00021
+Iteration: 2; Guess of 5.00e+00 produced a keff of 1.02012 +/- 0.00044
+Iteration: 3; Guess of 3.50e+00 produced a keff of 0.74532 +/- 0.00037
+Iteration: 4; Guess of 4.25e+00 produced a keff of 0.88652 +/- 0.00045
+Iteration: 5; Guess of 4.62e+00 produced a keff of 0.95384 +/- 0.00048
+Iteration: 6; Guess of 4.81e+00 produced a keff of 0.98731 +/- 0.00041
+Iteration: 7; Guess of 4.91e+00 produced a keff of 1.00365 +/- 0.00041
+Iteration: 8; Guess of 4.86e+00 produced a keff of 0.99588 +/- 0.00049
+Iteration: 9; Guess of 4.88e+00 produced a keff of 0.99948 +/- 0.00045
+Iteration: 10; Guess of 4.89e+00 produced a keff of 1.00133 +/- 0.00046
+Iteration: 11; Guess of 4.89e+00 produced a keff of 1.00055 +/- 0.00047
+Iteration: 12; Guess of 4.89e+00 produced a keff of 1.00008 +/- 0.00048
+R = 4.886 cm, mass = 9.68 kg
