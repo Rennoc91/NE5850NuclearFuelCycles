@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='utf-8'?>
+<model>
+  <materials>
+    <material id="1" name="Uranium-233" depletable="true">
+      <density value="18.42" units="g/cm3"/>
+      <nuclide name="U233" wo="1"/>
+    </material>
+    <material id="2" name="Water">
+      <density value="1.0" units="g/cm3"/>
+      <nuclide name="H1" ao="1.99968852"/>
+      <nuclide name="H2" ao="0.00031148"/>
+      <nuclide name="O16" ao="0.9976206"/>
+      <nuclide name="O17" ao="0.000379"/>
+      <nuclide name="O18" ao="0.0020004"/>
+      <sab name="c_H_in_H2O"/>
+    </material>
+  </materials>
+  <geometry>
+    <cell id="33" material="1" region="-33" universe="17"/>
+    <cell id="34" material="2" region="33 -34" universe="17"/>
+    <surface id="33" type="sphere" coeffs="0.0 0.0 0.0 4.60009765625"/>
+    <surface id="34" type="sphere" boundary="vacuum" coeffs="0.0 0.0 0.0 24.60009765625"/>
+  </geometry>
+  <settings>
+    <run_mode>eigenvalue</run_mode>
+    <particles>100000</particles>
+    <batches>250</batches>
+    <inactive>50</inactive>
+    <source type="independent" strength="1.0" particle="neutron">
+      <space type="point">
+        <parameters>0 0 0</parameters>
+      </space>
+    </source>
+    <entropy_mesh>17</entropy_mesh>
+    <mesh id="17">
+      <dimension>8 8 8</dimension>
+      <lower_left>-4.60009765625 -4.60009765625 -4.60009765625</lower_left>
+      <upper_right>4.60009765625 4.60009765625 4.60009765625</upper_right>
+    </mesh>
+  </settings>
+  </model>

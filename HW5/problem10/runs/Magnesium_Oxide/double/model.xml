@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='utf-8'?>
+<model>
+  <materials>
+    <material id="1" name="Uranium-233" depletable="true">
+      <density value="18.42" units="g/cm3"/>
+      <nuclide name="U233" wo="1"/>
+    </material>
+    <material id="5" name="Magnesium Oxide">
+      <density value="3.58" units="g/cm3"/>
+      <nuclide name="Mg24" ao="0.78951"/>
+      <nuclide name="Mg25" ao="0.1002"/>
+      <nuclide name="Mg26" ao="0.11029"/>
+      <nuclide name="O16" ao="0.9976206"/>
+      <nuclide name="O17" ao="0.000379"/>
+      <nuclide name="O18" ao="0.0020004"/>
+    </material>
+  </materials>
+  <geometry>
+    <cell id="133" material="1" region="-133" universe="67"/>
+    <cell id="134" material="5" region="133 -134" universe="67"/>
+    <surface id="133" type="sphere" coeffs="0.0 0.0 0.0 4.33154296875"/>
+    <surface id="134" type="sphere" boundary="vacuum" coeffs="0.0 0.0 0.0 24.33154296875"/>
+  </geometry>
+  <settings>
+    <run_mode>eigenvalue</run_mode>
+    <particles>100000</particles>
+    <batches>250</batches>
+    <inactive>50</inactive>
+    <source type="independent" strength="1.0" particle="neutron">
+      <space type="point">
+        <parameters>0 0 0</parameters>
+      </space>
+    </source>
+    <entropy_mesh>67</entropy_mesh>
+    <mesh id="67">
+      <dimension>8 8 8</dimension>
+      <lower_left>-4.33154296875 -4.33154296875 -4.33154296875</lower_left>
+      <upper_right>4.33154296875 4.33154296875 4.33154296875</upper_right>
+    </mesh>
+  </settings>
+  </model>

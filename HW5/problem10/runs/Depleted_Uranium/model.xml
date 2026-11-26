@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<model>
+  <materials>
+    <material id="1" name="Uranium-233" depletable="true">
+      <density value="18.42" units="g/cm3"/>
+      <nuclide name="U233" wo="1"/>
+    </material>
+    <material id="6" name="Depleted Uranium" depletable="true">
+      <density value="18.9" units="g/cm3"/>
+      <nuclide name="U238" wo="0.988"/>
+      <nuclide name="U235" wo="0.002"/>
+    </material>
+  </materials>
+  <geometry>
+    <cell id="163" material="1" region="-163" universe="82"/>
+    <cell id="164" material="6" region="163 -164" universe="82"/>
+    <surface id="163" type="sphere" coeffs="0.0 0.0 0.0 4.33642578125"/>
+    <surface id="164" type="sphere" boundary="vacuum" coeffs="0.0 0.0 0.0 14.33642578125"/>
+  </geometry>
+  <settings>
+    <run_mode>eigenvalue</run_mode>
+    <particles>20000</particles>
+    <batches>150</batches>
+    <inactive>50</inactive>
+    <source type="independent" strength="1.0" particle="neutron">
+      <space type="point">
+        <parameters>0 0 0</parameters>
+      </space>
+    </source>
+    <entropy_mesh>82</entropy_mesh>
+    <mesh id="82">
+      <dimension>8 8 8</dimension>
+      <lower_left>-4.33642578125 -4.33642578125 -4.33642578125</lower_left>
+      <upper_right>4.33642578125 4.33642578125 4.33642578125</upper_right>
+    </mesh>
+  </settings>
+  </model>
