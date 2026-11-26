@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='utf-8'?>
 <model>
   <materials>
-    <material id="1" name="core" depletable="true">
+    <material id="1" name="Plutonium-239" depletable="true">
       <density value="19.82" units="g/cm3"/>
       <nuclide name="Pu239" wo="1"/>
     </material>
-    <material id="5" name="magnesium oxide">
+    <material id="5" name="Magnesium Oxide">
       <density value="3.58" units="g/cm3"/>
       <nuclide name="Mg24" ao="0.78951"/>
       <nuclide name="Mg25" ao="0.1002"/>
@@ -15,20 +15,26 @@
     </material>
   </materials>
   <geometry>
-    <cell id="103" material="1" region="-103" universe="52"/>
-    <cell id="104" material="5" region="103 -104" universe="52"/>
-    <surface id="103" type="sphere" coeffs="0.0 0.0 0.0 3.9716796875"/>
-    <surface id="104" type="sphere" boundary="vacuum" coeffs="0.0 0.0 0.0 8.9716796875"/>
+    <cell id="117" material="1" region="-117" universe="59"/>
+    <cell id="118" material="5" region="117 -118" universe="59"/>
+    <surface id="117" type="sphere" coeffs="0.0 0.0 0.0 3.7724609375"/>
+    <surface id="118" type="sphere" boundary="vacuum" coeffs="0.0 0.0 0.0 13.7724609375"/>
   </geometry>
   <settings>
     <run_mode>eigenvalue</run_mode>
-    <particles>20000</particles>
-    <batches>150</batches>
+    <particles>100000</particles>
+    <batches>250</batches>
     <inactive>50</inactive>
     <source type="independent" strength="1.0" particle="neutron">
       <space type="point">
         <parameters>0 0 0</parameters>
       </space>
     </source>
+    <entropy_mesh>59</entropy_mesh>
+    <mesh id="59">
+      <dimension>8 8 8</dimension>
+      <lower_left>-3.7724609375 -3.7724609375 -3.7724609375</lower_left>
+      <upper_right>3.7724609375 3.7724609375 3.7724609375</upper_right>
+    </mesh>
   </settings>
   </model>

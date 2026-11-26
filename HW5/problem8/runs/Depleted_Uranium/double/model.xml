@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<model>
+  <materials>
+    <material id="1" name="Plutonium-239" depletable="true">
+      <density value="19.82" units="g/cm3"/>
+      <nuclide name="Pu239" wo="1"/>
+    </material>
+    <material id="6" name="Depleted Uranium" depletable="true">
+      <density value="18.9" units="g/cm3"/>
+      <nuclide name="U238" wo="0.988"/>
+      <nuclide name="U235" wo="0.002"/>
+    </material>
+  </materials>
+  <geometry>
+    <cell id="149" material="1" region="-149" universe="75"/>
+    <cell id="150" material="6" region="149 -150" universe="75"/>
+    <surface id="149" type="sphere" coeffs="0.0 0.0 0.0 3.7783203125"/>
+    <surface id="150" type="sphere" boundary="vacuum" coeffs="0.0 0.0 0.0 18.7783203125"/>
+  </geometry>
+  <settings>
+    <run_mode>eigenvalue</run_mode>
+    <particles>100000</particles>
+    <batches>250</batches>
+    <inactive>50</inactive>
+    <source type="independent" strength="1.0" particle="neutron">
+      <space type="point">
+        <parameters>0 0 0</parameters>
+      </space>
+    </source>
+    <entropy_mesh>75</entropy_mesh>
+    <mesh id="75">
+      <dimension>8 8 8</dimension>
+      <lower_left>-3.7783203125 -3.7783203125 -3.7783203125</lower_left>
+      <upper_right>3.7783203125 3.7783203125 3.7783203125</upper_right>
+    </mesh>
+  </settings>
+  </model>

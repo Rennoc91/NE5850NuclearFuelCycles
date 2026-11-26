@@ -1,21 +1,21 @@
 <?xml version='1.0' encoding='utf-8'?>
 <model>
   <materials>
-    <material id="1" name="core" depletable="true">
+    <material id="1" name="Plutonium-239" depletable="true">
       <density value="19.82" units="g/cm3"/>
       <nuclide name="Pu239" wo="1"/>
     </material>
-    <material id="4" name="graphite">
+    <material id="4" name="Graphite">
       <density value="1.7" units="g/cm3"/>
       <nuclide name="C0" ao="1.0"/>
       <sab name="c_Graphite"/>
     </material>
   </materials>
   <geometry>
-    <cell id="77" material="1" region="-77" universe="39"/>
-    <cell id="78" material="4" region="77 -78" universe="39"/>
-    <surface id="77" type="sphere" coeffs="0.0 0.0 0.0 4.2412109375"/>
-    <surface id="78" type="sphere" boundary="vacuum" coeffs="0.0 0.0 0.0 9.2412109375"/>
+    <cell id="85" material="1" region="-85" universe="43"/>
+    <cell id="86" material="4" region="85 -86" universe="43"/>
+    <surface id="85" type="sphere" coeffs="0.0 0.0 0.0 4.0654296875"/>
+    <surface id="86" type="sphere" boundary="vacuum" coeffs="0.0 0.0 0.0 14.0654296875"/>
   </geometry>
   <settings>
     <run_mode>eigenvalue</run_mode>
@@ -27,5 +27,11 @@
         <parameters>0 0 0</parameters>
       </space>
     </source>
+    <entropy_mesh>43</entropy_mesh>
+    <mesh id="43">
+      <dimension>8 8 8</dimension>
+      <lower_left>-4.0654296875 -4.0654296875 -4.0654296875</lower_left>
+      <upper_right>4.0654296875 4.0654296875 4.0654296875</upper_right>
+    </mesh>
   </settings>
   </model>

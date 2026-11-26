@@ -1,21 +1,21 @@
 <?xml version='1.0' encoding='utf-8'?>
 <model>
   <materials>
-    <material id="1" name="core" depletable="true">
+    <material id="1" name="Uranium-235" depletable="true">
       <density value="18.9" units="g/cm3"/>
       <nuclide name="U235" wo="1"/>
     </material>
-    <material id="6" name="depleted uranium" depletable="true">
+    <material id="6" name="Depleted Uranium" depletable="true">
       <density value="18.9" units="g/cm3"/>
       <nuclide name="U238" wo="0.988"/>
       <nuclide name="U235" wo="0.002"/>
     </material>
   </materials>
   <geometry>
-    <cell id="139" material="1" region="-139" universe="70"/>
-    <cell id="140" material="6" region="139 -140" universe="70"/>
-    <surface id="139" type="sphere" coeffs="0.0 0.0 0.0 6.55859375"/>
-    <surface id="140" type="sphere" boundary="vacuum" coeffs="0.0 0.0 0.0 11.55859375"/>
+    <cell id="155" material="1" region="-155" universe="78"/>
+    <cell id="156" material="6" region="155 -156" universe="78"/>
+    <surface id="155" type="sphere" coeffs="0.0 0.0 0.0 6.5654296875"/>
+    <surface id="156" type="sphere" boundary="vacuum" coeffs="0.0 0.0 0.0 11.5654296875"/>
   </geometry>
   <settings>
     <run_mode>eigenvalue</run_mode>
@@ -27,5 +27,11 @@
         <parameters>0 0 0</parameters>
       </space>
     </source>
+    <entropy_mesh>78</entropy_mesh>
+    <mesh id="78">
+      <dimension>8 8 8</dimension>
+      <lower_left>-6.5654296875 -6.5654296875 -6.5654296875</lower_left>
+      <upper_right>6.5654296875 6.5654296875 6.5654296875</upper_right>
+    </mesh>
   </settings>
   </model>

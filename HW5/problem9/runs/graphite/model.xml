@@ -1,21 +1,21 @@
 <?xml version='1.0' encoding='utf-8'?>
 <model>
   <materials>
-    <material id="1" name="core" depletable="true">
+    <material id="1" name="Uranium-235" depletable="true">
       <density value="18.9" units="g/cm3"/>
       <nuclide name="U235" wo="1"/>
     </material>
-    <material id="4" name="graphite">
+    <material id="4" name="Graphite">
       <density value="1.7" units="g/cm3"/>
       <nuclide name="C0" ao="1.0"/>
       <sab name="c_Graphite"/>
     </material>
   </materials>
   <geometry>
-    <cell id="83" material="1" region="-83" universe="42"/>
-    <cell id="84" material="4" region="83 -84" universe="42"/>
-    <surface id="83" type="sphere" coeffs="0.0 0.0 0.0 7.05078125"/>
-    <surface id="84" type="sphere" boundary="vacuum" coeffs="0.0 0.0 0.0 12.05078125"/>
+    <cell id="91" material="1" region="-91" universe="46"/>
+    <cell id="92" material="4" region="91 -92" universe="46"/>
+    <surface id="91" type="sphere" coeffs="0.0 0.0 0.0 7.0439453125"/>
+    <surface id="92" type="sphere" boundary="vacuum" coeffs="0.0 0.0 0.0 12.0439453125"/>
   </geometry>
   <settings>
     <run_mode>eigenvalue</run_mode>
@@ -27,5 +27,11 @@
         <parameters>0 0 0</parameters>
       </space>
     </source>
+    <entropy_mesh>46</entropy_mesh>
+    <mesh id="46">
+      <dimension>8 8 8</dimension>
+      <lower_left>-7.0439453125 -7.0439453125 -7.0439453125</lower_left>
+      <upper_right>7.0439453125 7.0439453125 7.0439453125</upper_right>
+    </mesh>
   </settings>
   </model>

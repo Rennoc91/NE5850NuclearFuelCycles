@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='utf-8'?>
 <model>
   <materials>
-    <material id="1" name="core" depletable="true">
+    <material id="1" name="Uranium-235" depletable="true">
       <density value="18.9" units="g/cm3"/>
       <nuclide name="U235" wo="1"/>
     </material>
-    <material id="2" name="water">
+    <material id="2" name="Water">
       <density value="1.0" units="g/cm3"/>
       <nuclide name="H1" ao="1.99968852"/>
       <nuclide name="H2" ao="0.00031148"/>
@@ -17,8 +17,8 @@
   <geometry>
     <cell id="27" material="1" region="-27" universe="14"/>
     <cell id="28" material="2" region="27 -28" universe="14"/>
-    <surface id="27" type="sphere" coeffs="0.0 0.0 0.0 6.83203125"/>
-    <surface id="28" type="sphere" boundary="vacuum" coeffs="0.0 0.0 0.0 11.83203125"/>
+    <surface id="27" type="sphere" coeffs="0.0 0.0 0.0 6.8291015625"/>
+    <surface id="28" type="sphere" boundary="vacuum" coeffs="0.0 0.0 0.0 11.8291015625"/>
   </geometry>
   <settings>
     <run_mode>eigenvalue</run_mode>
@@ -30,5 +30,11 @@
         <parameters>0 0 0</parameters>
       </space>
     </source>
+    <entropy_mesh>14</entropy_mesh>
+    <mesh id="14">
+      <dimension>8 8 8</dimension>
+      <lower_left>-6.8291015625 -6.8291015625 -6.8291015625</lower_left>
+      <upper_right>6.8291015625 6.8291015625 6.8291015625</upper_right>
+    </mesh>
   </settings>
   </model>
