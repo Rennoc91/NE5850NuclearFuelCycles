@@ -1,5 +1,6 @@
 import numpy as np
 import openmc
+import openmc.stats
 
 ### Materials
 sol = openmc.Material(name="UO2F2 Solution")
@@ -30,12 +31,12 @@ centers = [(0, 0), (spacing, 0), (spacing / 2, spacing * np.sqrt(3) / 2)]
 z0 = openmc.ZPlane(z0=0.0, boundary_type="vacuum")
 zb = openmc.ZPlane(z0=thick)
 zh = openmc.ZPlane(z0=thick + height)
-zt = openmc.ZPlane(z0=2 * thick + height, bounday_type="vacuum")
+zt = openmc.ZPlane(z0=2 * thick + height, boundary_type="vacuum")
 
-xmin = openmc.XPlane(x0=-40, boundry_type="vacuum")
-xmax = openmc.XPlane(x0=spacing + 40, boundry_type="vacuum")
-ymin = openmc.YPlane(y0=-40, boundry_type="vacuum")
-ymax = openmc.XPlane(y0=spacing + 40, boundry_type="vacuum")
+xmin = openmc.XPlane(x0=-40, boundary_type="vacuum")
+xmax = openmc.XPlane(x0=spacing + 40, boundary_type="vacuum")
+ymin = openmc.YPlane(y0=-40, boundary_type="vacuum")
+ymax = openmc.YPlane(y0=spacing + 40, boundary_type="vacuum")
 box = +xmin & -xmax & +ymin & -ymax & +z0 & -zt
 
 cells, columns = [], []
@@ -50,17 +51,18 @@ for x, y in centers:
     cells.append(
         openmc.Cell(fill=alum, region=-c_out & +zh & -zt)
     )  # Top of the cylinder
+    cells.append(openmc.Cell(fill=alum, region=+c_in & -c_out & +zb & -zh))
     columns.append(-c_out & +z0 & -zt)
 
 outside = box & ~columns[0] & ~columns[1] & ~columns[2]
-cells.append(fill=None, region=outside)
+cells.append(openmc.Cell(fill=None, region=outside))
 
 geometry = openmc.Geometry(cells)
 
 settings = openmc.Settings()
 settings.batches = 500
 settings.inactive = 50
-settings.particels = 20000
+settings.particles = 20000
 settings.source = openmc.IndependentSource(
     space=openmc.stats.Box(
         (-12, -12, thick),
