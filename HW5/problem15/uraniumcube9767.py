@@ -29,16 +29,16 @@ def build_model(S):
     zmin = openmc.ZPlane(-S / 2)
     zmax = openmc.ZPlane(S / 2)
     core = +xmin & -xmax & +ymin & -ymax & +zmin & -zmax
-    cell.append(core)
+    cell.append(openmc.Cell(name="core", fill=fuel, region=core))
 
-    xminw = openmc.XPlane(-S / 2 + 40)
-    xmaxw = openmc.XPlane(S / 2 + 40)
-    yminw = openmc.YPlane(-S / 2 + 40)
-    ymaxw = openmc.YPlane(S / 2 + 40)
-    zminw = openmc.ZPlane(-S / 2 + 40)
-    zmaxw = openmc.ZPlane(S / 2 + 40)
-    refl = +xminw & -xmaxw & +yminw & -ymaxw & +zminw & -zmaxw
-    cell.append(refl)
+    xminw = openmc.XPlane(-S / 2 - 40, boundary_type="vacuum")
+    xmaxw = openmc.XPlane(S / 2 + 40, boundary_type="vacuum")
+    yminw = openmc.YPlane(-S / 2 - 40, boundary_type="vacuum")
+    ymaxw = openmc.YPlane(S / 2 + 40, boundary_type="vacuum")
+    zminw = openmc.ZPlane(-S / 2 - 40, boundary_type="vacuum")
+    zmaxw = openmc.ZPlane(S / 2 + 40, boundary_type="vacuum")
+    refl = +xminw & -xmaxw & +yminw & -ymaxw & +zminw & -zmaxw & ~core
+    cell.append(openmc.Cell(name="water", fill=water, region=refl))
 
     settings = openmc.Settings()
     settings.batches = 150
