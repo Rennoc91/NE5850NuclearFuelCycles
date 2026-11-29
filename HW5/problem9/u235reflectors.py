@@ -85,7 +85,6 @@ for refl in reflectors:
     R_out = R_crit + thick
     L = 2.4 * R_out
 
-    # confirmation run at R_crit with more histories
     model.settings.particles = 100_000
     model.settings.batches = 250
     model.settings.inactive = 50
@@ -100,7 +99,6 @@ for refl in reflectors:
         leak_sd = gt["std_dev"][i]
         entropy = np.array(sp.entropy)
 
-    # doubled-thickness test: does more reflector return more neutrons?
     model2 = build_model(R_crit, refl, 2 * thick)
     model2.settings.particles = 100_000
     model2.settings.batches = 250
@@ -151,7 +149,6 @@ for refl in reflectors:
         Patch(facecolor="firebrick", label="Pu-239 core"),
         Patch(facecolor="steelblue", label=refl.name),
     ]
-    # axis labels in cm
     ax.set_xlabel("x (cm)")
     ax.set_ylabel("z (cm)")
     ax.legend(handles=handles, loc="upper right", frameon=False, fontsize=9)

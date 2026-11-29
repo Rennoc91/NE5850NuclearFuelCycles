@@ -10,14 +10,18 @@
       <density value="8.53" units="g/cm3"/>
       <nuclide name="Cu63" wo="0.479354366436673"/>
       <nuclide name="Cu65" wo="0.22064563356332698"/>
-      <nuclide name="Zn0" wo="0.3"/>
+      <nuclide name="Zn64" wo="0.14424147427990516"/>
+      <nuclide name="Zn66" wo="0.08388762276584612"/>
+      <nuclide name="Zn67" wo="0.0124072239204265"/>
+      <nuclide name="Zn68" wo="0.057506388198949585"/>
+      <nuclide name="Zn70" wo="0.0019572908348726133"/>
     </material>
   </materials>
   <geometry>
     <cell id="25" material="25" region="-25" universe="13"/>
     <cell id="26" material="26" region="25 -26" universe="13"/>
-    <surface id="25" type="sphere" coeffs="0.0 0.0 0.0 4.8857421875"/>
-    <surface id="26" type="sphere" boundary="vacuum" coeffs="0.0 0.0 0.0 4.9857421875"/>
+    <surface id="25" type="sphere" coeffs="0.0 0.0 0.0 4.8798828125"/>
+    <surface id="26" type="sphere" boundary="vacuum" coeffs="0.0 0.0 0.0 4.9798828125"/>
   </geometry>
   <settings>
     <run_mode>eigenvalue</run_mode>

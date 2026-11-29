@@ -1,6 +1,8 @@
+import matplotlib.pyplot as plt
 import numpy as np
 import openmc
 import openmc.stats
+from matplotlib.patches import Patch
 
 ### Materials
 sol = openmc.Material(name="UO2F2 Solution")
@@ -67,13 +69,48 @@ settings.source = openmc.IndependentSource(
     space=openmc.stats.Box(
         (-12, -12, thick),
         (spacing + 12, spacing + 12, thick + height),
-        only_fissionable=True,
-    )
+    ),
+    constraints={"fissionable": True},
 )
+
+y_top = spacing * np.sqrt(3) / 2
+origin = (spacing / 2, y_top / 2, height / 2)
+x_span = spacing + 2 * r_out + 4
 
 model = openmc.Model(geometry, materials, settings)
 model.export_to_xml()
+(fuel, aluminum) = model.materials
+fig, ax = plt.subplots(figsize=(7, 7))
+model.geometry.root_universe.plot(
+    basis="xy",
+    origin=(origin),
+    width=(x_span, x_span),
+    pixels=(800, 800),
+    color_by="material",
+    colors={fuel: "firebrick", aluminum: "steelblue"},
+    legend=False,
+    axes=ax,
+)
+ax.set_xlabel("x (cm)")
+ax.set_ylabel("y (cm)")
+ax.legend(
+    handles=[
+        Patch(
+            facecolor="firebrick",
+            linewidth=0.5,
+            label="U(93.2)O2F2",
+        ),
+        Patch(facecolor="steelblue", linewidth=0.5, label="Aluminum"),
+    ],
+    loc="upper right",
+    frameon=False,
+    framealpha=0.9,
+    fontsize=9,
+)
+fig.savefig("prob12_assembly.png", dpi=200, bbox_inches="tight")
 openmc.run()
 
 with openmc.StatePoint(f"statepoint.{settings.batches}.h5") as sp:
-    print(sp.keff)
+    k = sp.keff
+    print(f"keff = {k}")
+    print(f"95% confidence interval = +-  {k.std_dev * 1.96}")

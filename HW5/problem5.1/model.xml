@@ -9,7 +9,7 @@
   </materials>
   <geometry>
     <cell id="14" material="14" region="-14" universe="14"/>
-    <surface id="14" type="sphere" boundary="vacuum" coeffs="0.0 0.0 0.0 4.93359375"/>
+    <surface id="14" type="sphere" boundary="vacuum" coeffs="0.0 0.0 0.0 4.92578125"/>
   </geometry>
   <settings>
     <run_mode>eigenvalue</run_mode>

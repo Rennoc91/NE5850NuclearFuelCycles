@@ -1,7 +1,8 @@
-import math
-
+import numpy as np
 import openmc
 import openmc.stats
+import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
 
 RHO = 19.81  # g/cm3
 
@@ -32,5 +33,38 @@ R_crit, guesses, keffs = openmc.search_for_keff(
     run_args={"output": False},
 )
 
-V = 4 / 3 * math.pi * R_crit**3
+V = 4 / 3 * np.pi * R_crit**3
 print(f"R = {R_crit:.3f} cm, mass = {RHO * V / 1000:.2f} kg")
+model = build_model(R_crit)
+(fuel,) = model.materials
+L = 2 * R_crit * 1.2  # full diameter plus 10% margin on each side
+
+fig, ax = plt.subplots(figsize=(7, 7))
+model.geometry.root_universe.plot(
+    basis="xz",
+    origin=(0, 0, 0),
+    width=(L, L),
+    pixels=(800, 800),
+    color_by="material",
+    colors={fuel: "firebrick"},
+    legend=False,
+    axes=ax,
+)
+ax.set_xlabel("x (cm)")
+ax.set_ylabel("z (cm)")
+ax.set_title(f"Bare Pu-239 sphere, R = {R_crit:.3f} cm")
+ax.legend(
+    handles=[
+        Patch(
+            facecolor="firebrick",
+            edgecolor="black",
+            linewidth=0.5,
+            label="Pu (95.5 wt% Pu-239)",
+        )
+    ],
+    loc="upper right",
+    frameon=True,
+    framealpha=0.9,
+    fontsize=9,
+)
+fig.savefig("pu_sphere_geometry.png", dpi=200, bbox_inches="tight")

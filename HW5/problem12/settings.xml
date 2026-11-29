@@ -5,8 +5,11 @@
   <batches>500</batches>
   <inactive>50</inactive>
   <source type="independent" strength="1.0" particle="neutron">
-    <space type="fission">
+    <space type="box">
       <parameters>-12 -12 0.15 32.980000000000004 32.980000000000004 41.55</parameters>
     </space>
+    <constraints>
+      <fissionable>true</fissionable>
+    </constraints>
   </source>
 </settings>
