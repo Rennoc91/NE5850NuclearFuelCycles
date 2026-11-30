@@ -112,5 +112,16 @@ openmc.run()
 
 with openmc.StatePoint(f"statepoint.{settings.batches}.h5") as sp:
     k = sp.keff
-    print(f"keff = {k}")
-    print(f"95% confidence interval = +-  {k.std_dev * 1.96}")
+    gt = sp.global_tallies
+    leak_row = gt[gt["name"] == b"leakage"][0]
+    leakage_mean = leak_row["mean"]
+    leakage_std = leak_row["std_dev"]
+
+print(f"keff = {k.n:.5f}")
+print(f"95% confidence interval = +-  {k.s * 1.96}")
+upper_bound = k.n + 1.96 * k.s
+lower_bound = k.n - 1.96 * k.s
+print(f"Upper Bound = {upper_bound:.5f}")
+print(f"Lower Bound = {lower_bound:.5f}")
+print(f"Mean leakage = {leakage_mean:.5f}")
+print(f"Leakage std dev = {leakage_std:.5f}")

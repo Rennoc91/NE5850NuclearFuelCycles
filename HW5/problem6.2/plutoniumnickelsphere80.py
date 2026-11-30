@@ -37,7 +37,7 @@ def build_model(R):
 R_crit, guesses, keffs = openmc.search_for_keff(
     build_model,
     bracket=[2.0, 5.0],
-    tol=1e-3,
+    tol=1e-4,
     print_iterations=True,
     run_args={"output": False},
 )
@@ -84,6 +84,10 @@ fig.savefig("pu_nickel_sphere_geometry.png", dpi=200, bbox_inches="tight")
 
 with openmc.StatePoint(sp_path) as sp:
     k = sp.keff
+    gt = sp.global_tallies
+    leak_row = gt[gt["name"] == b"leakage"][0]
+    leakage_mean = leak_row["mean"]
+    leakage_std = leak_row["std_dev"]
 
 print(f"keff = {k.n:.5f}")
 print(f"95% confidence interval = +-  {k.s * 1.96}")
@@ -91,3 +95,5 @@ upper_bound = k.n + 1.96 * k.s
 lower_bound = k.n - 1.96 * k.s
 print(f"Upper Bound = {upper_bound:.5f}")
 print(f"Lower Bound = {lower_bound:.5f}")
+print(f"Mean leakage = {leakage_mean:.5f}")
+print(f"Leakage std dev = {leakage_std:.5f}")
