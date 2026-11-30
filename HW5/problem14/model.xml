@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<model>
+  <materials>
+    <material id="39" name="fuel" depletable="true">
+      <density value="18.8" units="g/cm3"/>
+      <nuclide name="U235" wo="0.935"/>
+      <nuclide name="U238" wo="0.065"/>
+    </material>
+    <material id="40" name="Graphite">
+      <density value="1.7" units="g/cm3"/>
+      <nuclide name="C0" ao="1.0"/>
+      <sab name="c_Graphite"/>
+    </material>
+  </materials>
+  <geometry>
+    <cell id="39" material="39" region="-39" universe="20"/>
+    <cell id="40" material="40" region="39 -40" universe="20"/>
+    <surface id="39" type="sphere" coeffs="0.0 0.0 0.0 5.785247802734375"/>
+    <surface id="40" type="sphere" boundary="vacuum" coeffs="0.0 0.0 0.0 105.78524780273438"/>
+  </geometry>
+  <settings>
+    <run_mode>eigenvalue</run_mode>
+    <particles>20000</particles>
+    <batches>500</batches>
+    <inactive>50</inactive>
+    <source type="independent" strength="1.0" particle="neutron">
+      <space type="point">
+        <parameters>0 0 0</parameters>
+      </space>
+    </source>
+  </settings>
+  </model>

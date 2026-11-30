@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<model>
+  <materials>
+    <material id="33" name="fuel" depletable="true">
+      <density value="19.81" units="g/cm3"/>
+      <nuclide name="Pu239" wo="0.8"/>
+      <nuclide name="Pu238" wo="0.2"/>
+    </material>
+    <material id="34" name="nickel">
+      <density value="8.908" units="g/cm3"/>
+      <nuclide name="Ni58" ao="0.680769"/>
+      <nuclide name="Ni60" ao="0.262231"/>
+      <nuclide name="Ni61" ao="0.011399"/>
+      <nuclide name="Ni62" ao="0.036345"/>
+      <nuclide name="Ni64" ao="0.009256"/>
+    </material>
+  </materials>
+  <geometry>
+    <cell id="33" material="33" region="-33" universe="17"/>
+    <cell id="34" material="34" region="33 -34" universe="17"/>
+    <surface id="33" type="sphere" coeffs="0.0 0.0 0.0 4.8641357421875"/>
+    <surface id="34" type="sphere" boundary="vacuum" coeffs="0.0 0.0 0.0 4.9641357421875"/>
+  </geometry>
+  <settings>
+    <run_mode>eigenvalue</run_mode>
+    <particles>50000</particles>
+    <batches>500</batches>
+    <inactive>50</inactive>
+    <source type="independent" strength="1.0" particle="neutron">
+      <space type="point">
+        <parameters>0 0 0</parameters>
+      </space>
+    </source>
+  </settings>
+  </model>
