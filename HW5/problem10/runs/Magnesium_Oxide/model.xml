@@ -10,16 +10,15 @@
       <nuclide name="Mg24" ao="0.78951"/>
       <nuclide name="Mg25" ao="0.1002"/>
       <nuclide name="Mg26" ao="0.11029"/>
-      <nuclide name="O16" ao="0.9976206"/>
+      <nuclide name="O16" ao="0.999621"/>
       <nuclide name="O17" ao="0.000379"/>
-      <nuclide name="O18" ao="0.0020004"/>
     </material>
   </materials>
   <geometry>
-    <cell id="129" material="1" region="-129" universe="65"/>
-    <cell id="130" material="5" region="129 -130" universe="65"/>
-    <surface id="129" type="sphere" coeffs="0.0 0.0 0.0 4.33154296875"/>
-    <surface id="130" type="sphere" boundary="vacuum" coeffs="0.0 0.0 0.0 14.33154296875"/>
+    <cell id="123" material="1" region="-123" universe="62"/>
+    <cell id="124" material="5" region="123 -124" universe="62"/>
+    <surface id="123" type="sphere" coeffs="0.0 0.0 0.0 4.34130859375"/>
+    <surface id="124" type="sphere" boundary="vacuum" coeffs="0.0 0.0 0.0 14.34130859375"/>
   </geometry>
   <settings>
     <run_mode>eigenvalue</run_mode>
@@ -31,11 +30,11 @@
         <parameters>0 0 0</parameters>
       </space>
     </source>
-    <entropy_mesh>65</entropy_mesh>
-    <mesh id="65">
+    <entropy_mesh>62</entropy_mesh>
+    <mesh id="62">
       <dimension>8 8 8</dimension>
-      <lower_left>-4.33154296875 -4.33154296875 -4.33154296875</lower_left>
-      <upper_right>4.33154296875 4.33154296875 4.33154296875</upper_right>
+      <lower_left>-4.34130859375 -4.34130859375 -4.34130859375</lower_left>
+      <upper_right>4.34130859375 4.34130859375 4.34130859375</upper_right>
     </mesh>
   </settings>
   </model>

@@ -9,17 +9,16 @@
       <density value="1.0" units="g/cm3"/>
       <nuclide name="H1" ao="1.99968852"/>
       <nuclide name="H2" ao="0.00031148"/>
-      <nuclide name="O16" ao="0.9976206"/>
+      <nuclide name="O16" ao="0.999621"/>
       <nuclide name="O17" ao="0.000379"/>
-      <nuclide name="O18" ao="0.0020004"/>
       <sab name="c_H_in_H2O"/>
     </material>
   </materials>
   <geometry>
     <cell id="29" material="1" region="-29" universe="15"/>
     <cell id="30" material="2" region="29 -30" universe="15"/>
-    <surface id="29" type="sphere" coeffs="0.0 0.0 0.0 4.60009765625"/>
-    <surface id="30" type="sphere" boundary="vacuum" coeffs="0.0 0.0 0.0 14.60009765625"/>
+    <surface id="29" type="sphere" coeffs="0.0 0.0 0.0 4.60986328125"/>
+    <surface id="30" type="sphere" boundary="vacuum" coeffs="0.0 0.0 0.0 14.60986328125"/>
   </geometry>
   <settings>
     <run_mode>eigenvalue</run_mode>
@@ -34,8 +33,8 @@
     <entropy_mesh>15</entropy_mesh>
     <mesh id="15">
       <dimension>8 8 8</dimension>
-      <lower_left>-4.60009765625 -4.60009765625 -4.60009765625</lower_left>
-      <upper_right>4.60009765625 4.60009765625 4.60009765625</upper_right>
+      <lower_left>-4.60986328125 -4.60986328125 -4.60986328125</lower_left>
+      <upper_right>4.60986328125 4.60986328125 4.60986328125</upper_right>
     </mesh>
   </settings>
   </model>

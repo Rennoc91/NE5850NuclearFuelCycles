@@ -6,7 +6,7 @@ import pandas as pd
 from matplotlib.patches import Patch
 
 core_rho = 18.9  # g/cm^3
-thick = 5.0  # cm of reflector
+thick = 10.0  # cm of reflector
 
 ## Materials
 core = openmc.Material(name="Uranium-235")
@@ -99,22 +99,6 @@ for refl in reflectors:
         leak_sd = gt["std_dev"][i]
         entropy = np.array(sp.entropy)
 
-    model2 = build_model(R_crit, refl, 2 * thick)
-    model2.settings.particles = 100_000
-    model2.settings.batches = 250
-    model2.settings.inactive = 50
-    sp2_path = model2.run(cwd=f"runs/{tag}/double", output=False)
-
-    with openmc.StatePoint(sp2_path) as sp2:
-        k2 = sp2.keff
-        assert k2 is not None
-        gt2 = sp2.global_tallies
-        names2 = [n.decode() if isinstance(n, bytes) else n for n in gt2["name"]]
-        leak2 = gt2["mean"][names2.index("leakage")]
-
-    dk = k2.nominal_value - k.nominal_value
-    dk_sigma = (k2.std_dev**2 + k.std_dev**2) ** 0.5
-
     rows.append(
         {
             "reflector": refl.name,
@@ -126,11 +110,6 @@ for refl in reflectors:
             "CI95_high": k.nominal_value + 1.96 * k.std_dev,
             "leakage": leak,
             "leakage_sigma": leak_sd,
-            "k_double": k2.nominal_value,
-            "dk_double": dk,
-            "dk_sigma": dk_sigma,
-            "dk_in_sigma": dk / dk_sigma,
-            "leakage_double": leak2,
         }
     )
 
@@ -142,11 +121,11 @@ for refl in reflectors:
         pixels=(800, 800),
         color_by="material",
         colors={core: "firebrick", refl: "steelblue"},
-        legend=False,  # material names in a legend
+        legend=False,
         axes=ax,
     )
     handles = [
-        Patch(facecolor="firebrick", label="Pu-239 core"),
+        Patch(facecolor="firebrick", label="U-235 core"),
         Patch(facecolor="steelblue", label=refl.name),
     ]
     ax.set_xlabel("x (cm)")

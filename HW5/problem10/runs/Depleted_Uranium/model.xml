@@ -12,10 +12,10 @@
     </material>
   </materials>
   <geometry>
-    <cell id="163" material="1" region="-163" universe="82"/>
-    <cell id="164" material="6" region="163 -164" universe="82"/>
-    <surface id="163" type="sphere" coeffs="0.0 0.0 0.0 4.33642578125"/>
-    <surface id="164" type="sphere" boundary="vacuum" coeffs="0.0 0.0 0.0 14.33642578125"/>
+    <cell id="155" material="1" region="-155" universe="78"/>
+    <cell id="156" material="6" region="155 -156" universe="78"/>
+    <surface id="155" type="sphere" coeffs="0.0 0.0 0.0 4.34130859375"/>
+    <surface id="156" type="sphere" boundary="vacuum" coeffs="0.0 0.0 0.0 14.34130859375"/>
   </geometry>
   <settings>
     <run_mode>eigenvalue</run_mode>
@@ -27,11 +27,11 @@
         <parameters>0 0 0</parameters>
       </space>
     </source>
-    <entropy_mesh>82</entropy_mesh>
-    <mesh id="82">
+    <entropy_mesh>78</entropy_mesh>
+    <mesh id="78">
       <dimension>8 8 8</dimension>
-      <lower_left>-4.33642578125 -4.33642578125 -4.33642578125</lower_left>
-      <upper_right>4.33642578125 4.33642578125 4.33642578125</upper_right>
+      <lower_left>-4.34130859375 -4.34130859375 -4.34130859375</lower_left>
+      <upper_right>4.34130859375 4.34130859375 4.34130859375</upper_right>
     </mesh>
   </settings>
   </model>

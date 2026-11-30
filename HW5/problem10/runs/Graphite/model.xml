@@ -7,16 +7,15 @@
     </material>
     <material id="4" name="Graphite">
       <density value="1.7" units="g/cm3"/>
-      <nuclide name="C12" ao="0.988922"/>
-      <nuclide name="C13" ao="0.011078"/>
+      <nuclide name="C0" ao="1.0"/>
       <sab name="c_Graphite"/>
     </material>
   </materials>
   <geometry>
-    <cell id="95" material="1" region="-95" universe="48"/>
-    <cell id="96" material="4" region="95 -96" universe="48"/>
-    <surface id="95" type="sphere" coeffs="0.0 0.0 0.0 4.73681640625"/>
-    <surface id="96" type="sphere" boundary="vacuum" coeffs="0.0 0.0 0.0 14.73681640625"/>
+    <cell id="91" material="1" region="-91" universe="46"/>
+    <cell id="92" material="4" region="91 -92" universe="46"/>
+    <surface id="91" type="sphere" coeffs="0.0 0.0 0.0 4.73681640625"/>
+    <surface id="92" type="sphere" boundary="vacuum" coeffs="0.0 0.0 0.0 14.73681640625"/>
   </geometry>
   <settings>
     <run_mode>eigenvalue</run_mode>
@@ -28,8 +27,8 @@
         <parameters>0 0 0</parameters>
       </space>
     </source>
-    <entropy_mesh>48</entropy_mesh>
-    <mesh id="48">
+    <entropy_mesh>46</entropy_mesh>
+    <mesh id="46">
       <dimension>8 8 8</dimension>
       <lower_left>-4.73681640625 -4.73681640625 -4.73681640625</lower_left>
       <upper_right>4.73681640625 4.73681640625 4.73681640625</upper_right>

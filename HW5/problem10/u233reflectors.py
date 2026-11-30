@@ -85,37 +85,19 @@ for refl in reflectors:
     R_out = R_crit + thick
     L = 2.4 * R_out
 
-    # confirmation run at R_crit with more histories
-    model.settings.particles = 100_000
+    model.settings.particles = 100000
     model.settings.batches = 250
     model.settings.inactive = 50
     sp_path = model.run(cwd=f"runs/{tag}/final", output=False)
 
     with openmc.StatePoint(sp_path) as sp:
-        k = sp.keff  # ufloat: .nominal_value, .std_dev
+        k = sp.keff
         gt = sp.global_tallies
         names = [n.decode() if isinstance(n, bytes) else n for n in gt["name"]]
         i = names.index("leakage")
         leak = gt["mean"][i]
         leak_sd = gt["std_dev"][i]
         entropy = np.array(sp.entropy)
-
-    # doubled-thickness test: does more reflector return more neutrons?
-    model2 = build_model(R_crit, refl, 2 * thick)
-    model2.settings.particles = 100_000
-    model2.settings.batches = 250
-    model2.settings.inactive = 50
-    sp2_path = model2.run(cwd=f"runs/{tag}/double", output=False)
-
-    with openmc.StatePoint(sp2_path) as sp2:
-        k2 = sp2.keff
-        assert k2 is not None
-        gt2 = sp2.global_tallies
-        names2 = [n.decode() if isinstance(n, bytes) else n for n in gt2["name"]]
-        leak2 = gt2["mean"][names2.index("leakage")]
-
-    dk = k2.nominal_value - k.nominal_value
-    dk_sigma = (k2.std_dev**2 + k.std_dev**2) ** 0.5
 
     rows.append(
         {
@@ -128,11 +110,6 @@ for refl in reflectors:
             "CI95_high": k.nominal_value + 1.96 * k.std_dev,
             "leakage": leak,
             "leakage_sigma": leak_sd,
-            "k_double": k2.nominal_value,
-            "dk_double": dk,
-            "dk_sigma": dk_sigma,
-            "dk_in_sigma": dk / dk_sigma,
-            "leakage_double": leak2,
         }
     )
 
@@ -144,14 +121,13 @@ for refl in reflectors:
         pixels=(800, 800),
         color_by="material",
         colors={core: "firebrick", refl: "steelblue"},
-        legend=False,  # material names in a legend
+        legend=False,
         axes=ax,
     )
     handles = [
-        Patch(facecolor="firebrick", label="Pu-239 core"),
+        Patch(facecolor="firebrick", label="U-233 core"),
         Patch(facecolor="steelblue", label=refl.name),
     ]
-    # axis labels in cm
     ax.set_xlabel("x (cm)")
     ax.set_ylabel("z (cm)")
     ax.legend(handles=handles, loc="upper right", frameon=False, fontsize=9)
