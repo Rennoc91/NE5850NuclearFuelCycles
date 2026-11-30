@@ -30,8 +30,10 @@ y = fun(N)
 print(ans1)
 plt.plot(N, ans1)
 plt.savefig("problem1G")
+plt.close()
 plt.plot(N, y)
 plt.savefig("problem1gx")
+plt.close()
 
 
 ### Question 2
@@ -49,8 +51,10 @@ for n in N:
 print(ans2)
 plt.plot(N, fun1(N))
 plt.savefig("problem2gx.png")
+plt.close()
 plt.plot(N, ans2)
 plt.savefig("problem2G")
+plt.close()
 
 ### Question 3
 
@@ -72,3 +76,4 @@ for n in N:
 print(ans3)
 plt.plot(N, ans3)
 plt.savefig("probelm3G")
+plt.close()
