@@ -1,0 +1,25 @@
+Iteration: 1; Guess of 3.00e+00 produced a keff of 0.32741 +/- 0.00034
+Iteration: 2; Guess of 2.50e+01 produced a keff of 1.61655 +/- 0.00070
+Iteration: 3; Guess of 1.40e+01 produced a keff of 1.19653 +/- 0.00070
+Iteration: 4; Guess of 8.50e+00 produced a keff of 0.84730 +/- 0.00055
+Iteration: 5; Guess of 1.12e+01 produced a keff of 1.03694 +/- 0.00069
+Iteration: 6; Guess of 9.88e+00 produced a keff of 0.94849 +/- 0.00062
+Iteration: 7; Guess of 1.06e+01 produced a keff of 0.99376 +/- 0.00077
+Iteration: 8; Guess of 1.09e+01 produced a keff of 1.01649 +/- 0.00062
+Iteration: 9; Guess of 1.07e+01 produced a keff of 1.00716 +/- 0.00064
+Iteration: 10; Guess of 1.06e+01 produced a keff of 1.00029 +/- 0.00067
+Iteration: 11; Guess of 1.06e+01 produced a keff of 0.99746 +/- 0.00071
+Iteration: 12; Guess of 1.06e+01 produced a keff of 0.99868 +/- 0.00061
+Iteration: 13; Guess of 1.06e+01 produced a keff of 0.99874 +/- 0.00066
+Iteration: 14; Guess of 1.06e+01 produced a keff of 1.00018 +/- 0.00065
+Iteration: 15; Guess of 1.06e+01 produced a keff of 0.99876 +/- 0.00069
+Iteration: 16; Guess of 1.06e+01 produced a keff of 0.99996 +/- 0.00067
+Iteration: 17; Guess of 1.06e+01 produced a keff of 0.99886 +/- 0.00067
+R = 10.642 cm
+Volume = 1205.4 cm3, mass = 22.65 kg
+keff = 0.99940
+95% confidence interval = +-  0.0006319025320407905
+Upper Bound = 1.00004
+Lower Bound = 0.99877
+Mean leakage = 0.00191
+Leakage std dev = 0.00002

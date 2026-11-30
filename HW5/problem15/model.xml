@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='utf-8'?>
+<model>
+  <materials>
+    <material id="37" name="fuel" depletable="true">
+      <density value="18.794" units="g/cm3"/>
+      <nuclide name="U235" wo="0.9767"/>
+      <nuclide name="U238" wo="0.0233"/>
+    </material>
+    <material id="38" name="Water">
+      <density value="1.0" units="g/cm3"/>
+      <nuclide name="H1" ao="1.99968852"/>
+      <nuclide name="H2" ao="0.00031148"/>
+      <nuclide name="O16" ao="0.9976206"/>
+      <nuclide name="O17" ao="0.000379"/>
+      <nuclide name="O18" ao="0.0020004"/>
+      <sab name="c_H_in_H2O"/>
+    </material>
+  </materials>
+  <geometry>
+    <cell id="37" name="core" material="37" region="217 -218 219 -220 221 -222" universe="19"/>
+    <cell id="38" name="water" material="38" region="223 -224 225 -226 227 -228 (-217 | 218 | -219 | 220 | -221 | 222)" universe="19"/>
+    <surface id="217" type="x-plane" coeffs="-5.321197509765625"/>
+    <surface id="218" type="x-plane" coeffs="5.321197509765625"/>
+    <surface id="219" type="y-plane" coeffs="-5.321197509765625"/>
+    <surface id="220" type="y-plane" coeffs="5.321197509765625"/>
+    <surface id="221" type="z-plane" coeffs="-5.321197509765625"/>
+    <surface id="222" type="z-plane" coeffs="5.321197509765625"/>
+    <surface id="223" type="x-plane" boundary="vacuum" coeffs="-45.321197509765625"/>
+    <surface id="224" type="x-plane" boundary="vacuum" coeffs="45.321197509765625"/>
+    <surface id="225" type="y-plane" boundary="vacuum" coeffs="-45.321197509765625"/>
+    <surface id="226" type="y-plane" boundary="vacuum" coeffs="45.321197509765625"/>
+    <surface id="227" type="z-plane" boundary="vacuum" coeffs="-45.321197509765625"/>
+    <surface id="228" type="z-plane" boundary="vacuum" coeffs="45.321197509765625"/>
+  </geometry>
+  <settings>
+    <run_mode>eigenvalue</run_mode>
+    <particles>20000</particles>
+    <batches>500</batches>
+    <inactive>50</inactive>
+    <source type="independent" strength="1.0" particle="neutron">
+      <space type="point">
+        <parameters>0 0 0</parameters>
+      </space>
+    </source>
+  </settings>
+  </model>
