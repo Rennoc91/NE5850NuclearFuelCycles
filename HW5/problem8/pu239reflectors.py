@@ -86,21 +86,19 @@ for refl in reflectors:
     L = 2.4 * R_out
 
     # confirmation run at R_crit with more histories
-    model.settings.particles = 100_000
+    model.settings.particles = 100000
     model.settings.batches = 250
     model.settings.inactive = 50
     sp_path = model.run(cwd=f"runs/{tag}/final", output=False)
 
     with openmc.StatePoint(sp_path) as sp:
-        k = sp.keff  # ufloat: .nominal_value, .std_dev
+        k = sp.keff
         gt = sp.global_tallies
-        names = [n.decode() if isinstance(n, bytes) else n for n in gt["name"]]
-        i = names.index("leakage")
-        leak = gt["mean"][i]
-        leak_sd = gt["std_dev"][i]
+        leak_row = gt[gt["name"] == b"leakage"][0]
+        leakage_mean = leak_row["mean"]
+        leakage_std = leak_row["std_dev"]
         entropy = np.array(sp.entropy)
 
-    # doubled-thickness test: does more reflector return more neutrons?
     model2 = build_model(R_crit, refl, 1.5 * thick)
     model2.settings.particles = 100_000
     model2.settings.batches = 250
@@ -109,7 +107,6 @@ for refl in reflectors:
 
     with openmc.StatePoint(sp2_path) as sp2:
         k2 = sp2.keff
-        assert k2 is not None
         gt2 = sp2.global_tallies
         names2 = [n.decode() if isinstance(n, bytes) else n for n in gt2["name"]]
         leak2 = gt2["mean"][names2.index("leakage")]

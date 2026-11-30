@@ -1,9 +1,11 @@
-import math
-
+import matplotlib.pyplot as plt
+import numpy as np
 import openmc
+import openmc.stats
+from matplotlib.patches import Patch
 
-RATIO = 1.74  # H/R for H/D = 0.87
-RHO = 19.84  # g/cm3, replace with your material's density
+RATIO = 1.847
+RHO = 19.84
 
 
 def build_model(R):
@@ -29,13 +31,65 @@ def build_model(R):
 
 R_crit, guesses, keffs = openmc.search_for_keff(
     build_model,
-    bracket=[3.0, 5.0],  # cm, should straddle k = 1
-    tol=1e-3,
+    bracket=[3.0, 5.0],
+    tol=1e-4,
     print_iterations=True,
     run_args={"output": False},
 )
 
 H_crit = RATIO * R_crit
-V = math.pi * R_crit**2 * H_crit
+V = np.pi * R_crit**2 * H_crit
 print(f"R = {R_crit:.3f} cm, H = {H_crit:.3f} cm")
 print(f"Volume = {V:.1f} cm3, mass = {RHO * V / 1000:.2f} kg")
+
+model = build_model(R_crit)
+(fuel,) = model.materials
+model.settings.batches = 500
+model.settings.inactive = 50
+model.settings.particles = 50000
+sp_path = model.run(output=False)
+
+
+fig, ax = plt.subplots(figsize=(7, 7))
+model.geometry.root_universe.plot(
+    basis="xz",
+    origin=(0, 0, 0),
+    width=(H_crit + 5, H_crit + 5),
+    pixels=(800, 800),
+    color_by="material",
+    colors={fuel: "firebrick"},
+    legend=False,
+    axes=ax,
+)
+ax.set_xlabel("x (cm)")
+ax.set_ylabel("z (cm)")
+ax.legend(
+    handles=[
+        Patch(
+            facecolor="firebrick",
+            linewidth=0.5,
+            label="Pu (100 wt% Pu-239)",
+        ),
+    ],
+    loc="upper right",
+    frameon=False,
+    framealpha=0.9,
+    fontsize=9,
+)
+fig.savefig("pu_cylinder.png", dpi=200, bbox_inches="tight")
+
+with openmc.StatePoint(sp_path) as sp:
+    k = sp.keff
+    gt = sp.global_tallies
+    leak_row = gt[gt["name"] == b"leakage"][0]
+    leakage_mean = leak_row["mean"]
+    leakage_std = leak_row["std_dev"]
+
+print(f"keff = {k.n:.5f}")
+print(f"95% confidence interval = +-  {k.s * 1.96}")
+upper_bound = k.n + 1.96 * k.s
+lower_bound = k.n - 1.96 * k.s
+print(f"Upper Bound = {upper_bound:.5f}")
+print(f"Lower Bound = {lower_bound:.5f}")
+print(f"Mean leakage = {leakage_mean:.5f}")
+print(f"Leakage std dev = {leakage_std:.5f}")

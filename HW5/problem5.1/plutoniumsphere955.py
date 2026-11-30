@@ -37,7 +37,7 @@ V = 4 / 3 * np.pi * R_crit**3
 print(f"R = {R_crit:.3f} cm, mass = {RHO * V / 1000:.2f} kg")
 model = build_model(R_crit)
 (fuel,) = model.materials
-L = 2 * R_crit * 1.2  # full diameter plus 10% margin on each side
+L = 2 * R_crit * 1.2
 
 fig, ax = plt.subplots(figsize=(7, 7))
 model.geometry.root_universe.plot(
@@ -52,7 +52,6 @@ model.geometry.root_universe.plot(
 )
 ax.set_xlabel("x (cm)")
 ax.set_ylabel("z (cm)")
-ax.set_title(f"Bare Pu-239 sphere, R = {R_crit:.3f} cm")
 ax.legend(
     handles=[
         Patch(
@@ -68,3 +67,18 @@ ax.legend(
     fontsize=9,
 )
 fig.savefig("pu_sphere_geometry.png", dpi=200, bbox_inches="tight")
+
+model = build_model(R_crit)
+model.settings.batches = 500
+model.settings.inactive = 50
+sp_path = model.run(output=False)
+
+with openmc.StatePoint(sp_path) as sp:
+    k = sp.keff
+
+print(f"keff = {k.n:.5f}")
+print(f"95% confidence interval = +-  {k.s * 1.96}")
+upper_bound = k.n + 1.96 * k.s
+lower_bound = k.n - 1.96 * k.s
+print(f"Upper Bound = {upper_bound:.5f}")
+print(f"Lower Bound = {lower_bound:.5f}")

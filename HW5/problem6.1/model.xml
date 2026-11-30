@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='utf-8'?>
 <model>
   <materials>
-    <material id="25" name="fuel" depletable="true">
+    <material id="27" name="fuel" depletable="true">
       <density value="19.81" units="g/cm3"/>
       <nuclide name="Pu239" wo="0.955"/>
       <nuclide name="Pu238" wo="0.045"/>
     </material>
-    <material id="26" name="brass">
+    <material id="28" name="brass">
       <density value="8.53" units="g/cm3"/>
       <nuclide name="Cu63" wo="0.479354366436673"/>
       <nuclide name="Cu65" wo="0.22064563356332698"/>
@@ -18,15 +18,15 @@
     </material>
   </materials>
   <geometry>
-    <cell id="25" material="25" region="-25" universe="13"/>
-    <cell id="26" material="26" region="25 -26" universe="13"/>
-    <surface id="25" type="sphere" coeffs="0.0 0.0 0.0 4.8798828125"/>
-    <surface id="26" type="sphere" boundary="vacuum" coeffs="0.0 0.0 0.0 4.9798828125"/>
+    <cell id="27" material="27" region="-27" universe="14"/>
+    <cell id="28" material="28" region="27 -28" universe="14"/>
+    <surface id="27" type="sphere" coeffs="0.0 0.0 0.0 4.8798828125"/>
+    <surface id="28" type="sphere" boundary="vacuum" coeffs="0.0 0.0 0.0 4.9798828125"/>
   </geometry>
   <settings>
     <run_mode>eigenvalue</run_mode>
     <particles>20000</particles>
-    <batches>150</batches>
+    <batches>500</batches>
     <inactive>50</inactive>
     <source type="independent" strength="1.0" particle="neutron">
       <space type="point">
