@@ -1,6 +1,7 @@
-import numpy as np
 import random
+
 import matplotlib.pyplot as plt
+import numpy as np
 
 
 def MC(f, N, low, high):
@@ -26,12 +27,12 @@ for n in N:
     y = MC(fun, n, 0, 1)
     ans1.append(y)
 
-y = fun(N)
+x = np.linspace(0, 1, 1000)
 print(ans1)
-plt.plot(N, ans1)
+plt.semilogx(N, ans1)
 plt.savefig("problem1G")
 plt.close()
-plt.plot(N, y)
+plt.plot(x, fun(x))
 plt.savefig("problem1gx")
 plt.close()
 
@@ -47,12 +48,12 @@ for n in N:
     y = MC(fun1, n, 0, np.pi / 2)
     ans2.append(y)
 
-
+x = np.linspace(0, np.pi / 2, 1000)
 print(ans2)
-plt.plot(N, fun1(N))
+plt.plot(x, fun1(x))
 plt.savefig("problem2gx.png")
 plt.close()
-plt.plot(N, ans2)
+plt.semilogx(N, ans2)
 plt.savefig("problem2G")
 plt.close()
 
@@ -74,6 +75,6 @@ for n in N:
     ans3.append(mc_sqrt2(n))
 
 print(ans3)
-plt.plot(N, ans3)
+plt.semilogx(N, ans3)
 plt.savefig("probelm3G")
 plt.close()
