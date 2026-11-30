@@ -1,5 +1,6 @@
 import numpy as np
 import random
+import matplotlib.pyplot as plt
 
 
 def MC(f, N, low, high):
@@ -11,13 +12,26 @@ def MC(f, N, low, high):
     return sum
 
 
+N = np.array([10, 100, 1000, 10000, 100000, 1000000])
+
+
 ### Question 1
 def fun(x):
     return 1 - np.exp(-x)
 
 
-ans1 = MC(fun, 1000000, 1, 2)
+ans1 = []
+
+for n in N:
+    y = MC(fun, n, 0, 1)
+    ans1.append(y)
+
+y = fun(N)
 print(ans1)
+plt.plot(N, ans1)
+plt.savefig("problem1G")
+plt.plot(N, y)
+plt.savefig("problem1gx")
 
 
 ### Question 2
@@ -25,8 +39,18 @@ def fun1(x):
     return np.sin(x**2)
 
 
-ans2 = MC(fun1, 1000000, 0, np.pi / 2)
+ans2 = []
+
+for n in N:
+    y = MC(fun1, n, 0, np.pi / 2)
+    ans2.append(y)
+
+
 print(ans2)
+plt.plot(N, fun1(N))
+plt.savefig("problem2gx.png")
+plt.plot(N, ans2)
+plt.savefig("problem2G")
 
 ### Question 3
 
@@ -40,5 +64,11 @@ def mc_sqrt2(N):
     return 2 * hits / N
 
 
-ans3 = mc_sqrt2(1000000)
+ans3 = []
+
+for n in N:
+    ans3.append(mc_sqrt2(n))
+
 print(ans3)
+plt.plot(N, ans3)
+plt.savefig("probelm3G")
