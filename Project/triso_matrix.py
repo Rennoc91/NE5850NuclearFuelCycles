@@ -1,11 +1,8 @@
 import math
+
 import openmc
 import openmc.model
-
-# Point OpenMC to the cross_sections.xml file with all cross section data.
-openmc.config["cross_sections"] = (
-    "/home/rennoc/nuclear_data/lib80x_hdf5/cross_sections.xml"
-)
+import openmc.stats
 
 ################################################################################
 # Materials
@@ -43,6 +40,10 @@ graphite.add_element("C", 1.0)
 graphite.set_density("g/cm3", 1.7)
 graphite.add_s_alpha_beta("c_Graphite")
 
+helium = openmc.Material(name="helium")
+helium.add_element("He", 1.0)
+helium.set_density("g/cm3", 0.003)
+
 materials = openmc.Materials(
     [
         fuel_material,
@@ -51,6 +52,7 @@ materials = openmc.Materials(
         silicon_carbide,
         outer_pyrolytic_carbon,
         graphite,
+        helium,
     ]
 )
 materials.export_to_xml()
@@ -83,63 +85,87 @@ triso_univ = openmc.Universe(cells=triso_cells)
 ################################################################################
 
 N_PARTICLES = 18_000
-compact_radius = 1.5  # cm
 target_pf = 0.30  # packing fraction (volume of particles / compact volume)
 
 particle_volume = 4 / 3 * math.pi * r4**3
-height = N_PARTICLES * particle_volume / (target_pf * math.pi * compact_radius**2)
-print(f"Compact: radius {compact_radius} cm, height {height:.3f} cm")
+sphere_volume = N_PARTICLES * particle_volume / target_pf
+sphere_radius = (3 * sphere_volume / (4 * math.pi)) ** (1 / 3)
+print(f"Fuel sphere radius: {sphere_radius:.3f} cm")
 
-compact = openmc.model.RightCircularCylinder(
-    (0, 0, -height / 2), height, compact_radius, boundary_type="reflective"
-)
-compact_cell = openmc.Cell(name="compact", region=-compact)
+fuel_sphere = openmc.Sphere(r=sphere_radius)
+sphere_region = -fuel_sphere
+sphere_cell = openmc.Cell(name="fuel sphere", region=sphere_region)
 
-# Randomly pack non-overlapping sphere centers inside the cylinder
+# Randomly pack non-overlapping sphere centers inside the sphere
 print("Packing spheres...")
 centers = openmc.model.pack_spheres(
-    radius=r4, region=-compact, num_spheres=N_PARTICLES, seed=1
+    radius=r4, region=-fuel_sphere, num_spheres=N_PARTICLES, seed=1
 )
 
 trisos = [openmc.model.TRISO(r4, triso_univ, c) for c in centers]
 
 # Put particles into a lattice so OpenMC only checks nearby particles
-bb = compact_cell.region.bounding_box
+bb = sphere_region.bounding_box
 lower_left, upper_right = bb.lower_left, bb.upper_right
 target_pitch = 0.15  # cm, gives ~3 particles per lattice element
 shape = tuple(
-    int(math.ceil((u - l) / target_pitch)) for l, u in zip(lower_left, upper_right)
+    math.ceil((u - l) / target_pitch) for l, u in zip(lower_left, upper_right)
 )
 pitch = (upper_right - lower_left) / shape
 
-lattice = openmc.model.create_triso_lattice(trisos, lower_left, pitch, shape, graphite)
-compact_cell.fill = lattice
+triso_lattice = openmc.model.create_triso_lattice(
+    trisos, lower_left, pitch, shape, graphite
+)
+sphere_cell.fill = triso_lattice
 
-geom = openmc.Geometry([compact_cell])
+matrix_cell = openmc.Cell(name="helium gap", fill=helium, region=+fuel_sphere)
+unit_univ = openmc.Universe(cells=[sphere_cell, matrix_cell])
+
+gap = 0.4  # cm
+sphere_pitch = 2 * sphere_radius + gap
+
+grid = openmc.RectLattice(name="3x3 sphere grid")
+grid.lower_left = (-1.5 * sphere_pitch, 1.5 * sphere_pitch)
+grid.pitch = (sphere_pitch, sphere_pitch)
+grid.universes = [[unit_univ] * 3 for _ in range(3)]
+
+half = 1.5 * sphere_pitch
+outer_box = openmc.model.RectangularParallelepiped(
+    -half,
+    half,
+    -half,
+    half,
+    -sphere_pitch / 2,
+    sphere_pitch / 2,
+    boundary_type="vacuum",
+)
+outer_region = -outer_box
+outer_cell = openmc.Cell(name="grid", fill=grid, region=outer_region)
+
+geom = openmc.Geometry([outer_cell])
 geom.export_to_xml()
 
 ################################################################################
 # Settings
 ################################################################################
+box_bb = outer_region.bounding_box
 
 settings = openmc.Settings()
 settings.run_mode = "eigenvalue"
-settings.particles = 10_000
+settings.particles = 10000
 settings.batches = 150
 settings.inactive = 50
 
-# Fuel kernels fill only ~3% of the bounding box, which is below the default
-# 5% minimum source acceptance, so lower the threshold.
 settings.source = openmc.IndependentSource(
-    space=openmc.stats.Box(lower_left, upper_right),
+    space=openmc.stats.Box(box_bb.lower_left, box_bb.upper_right),
     constraints={"fissionable": True},
 )
 settings.source_rejection_fraction = 0.001
 
 entropy_mesh = openmc.RegularMesh()
-entropy_mesh.lower_left = lower_left
-entropy_mesh.upper_right = upper_right
-entropy_mesh.dimension = (10, 10, 10)
+entropy_mesh.lower_left = box_bb.lower_left
+entropy_mesh.upper_right = box_bb.upper_right
+entropy_mesh.dimension = (9, 9, 3)
 settings.entropy_mesh = entropy_mesh
 
 settings.export_to_xml()
@@ -148,25 +174,25 @@ settings.export_to_xml()
 # Plots
 ################################################################################
 
-width = 2 * compact_radius + 0.2
+width = 3 * sphere_pitch + 0.2
+depth = sphere_pitch + 0.2
 
 plot_xy = openmc.SlicePlot()
 plot_xy.basis = "xy"
 plot_xy.origin = (0, 0, 0)
 plot_xy.width = (width, width)
-plot_xy.pixels = (800, 800)
+plot_xy.pixels = (1000, 1000)
 plot_xy.color_by = "material"
 
 plot_xz = openmc.SlicePlot()
 plot_xz.basis = "xz"
 plot_xz.origin = (0, 0, 0)
-plot_xz.width = (width, height + 0.2)
-plot_xz.pixels = (800, int(800 * (height + 0.2) / width))
+plot_xz.width = (width, depth)
+plot_xz.pixels = (1000, int(1000 * depth / width))
 plot_xz.color_by = "material"
 
 plots = openmc.Plots([plot_xy, plot_xz])
 plots.export_to_xml()
 openmc.plot_geometry()
 
-# Run in parallel (6 = one thread per P-core on an i7-12700H)
-openmc.run(threads=16)
+openmc.run()
