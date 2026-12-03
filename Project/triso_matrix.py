@@ -16,11 +16,11 @@ def main():
     RUN_INITIAL_CRITICALITY = True
     RUN_DEPLETION = True
 
-    TOTAL_DAYS = 1300
-    TARGET_BURNUP = 100  # Need to look up what exactly this is
+    TOTAL_DAYS = 1304
+    TARGET_BURNUP = 160
     POWER_DENSITY = TARGET_BURNUP * 1000 / TOTAL_DAYS
 
-    TIMESTEPS = [1, 4, 5, 10, 30, 50] + [100] * 12
+    TIMESTEPS = [1, 3, 10] + [15] * 86
     assert sum(TIMESTEPS) == TOTAL_DAYS, (
         f"timesteps sum to {sum(TIMESTEPS)}, not {TOTAL_DAYS}"
     )
@@ -106,17 +106,15 @@ def main():
     # Fuel sphere holding 18000 particles
     ################################################################################
 
-    N_PARTICLES = 18000
-    target_pf = 0.30
-
-    particle_volume = 4 / 3 * math.pi * r4**3
-    sphere_volume = N_PARTICLES * particle_volume / target_pf
-    sphere_radius = (3 * sphere_volume / (4 * math.pi)) ** (1 / 3)
-    print(f"Fuel sphere radius: {sphere_radius:.3f} cm")
+    N_PARTICLES = 18949
+    sphere_radius = 2.5
+    pebble_radius = 3.0
+    sphere_pitch = 6.0
 
     fuel_sphere = openmc.Sphere(r=sphere_radius)
+    pebble_surf = openmc.Sphere(r=pebble_radius)
     sphere_region = -fuel_sphere
-    sphere_cell = openmc.Cell(name="fuel sphere", region=sphere_region)
+    sphere_cell = openmc.Cell(name="fuel zone", region=sphere_region)
 
     print("Packing spheres...")
     centers = openmc.model.pack_spheres(
@@ -138,29 +136,18 @@ def main():
     )
     sphere_cell.fill = triso_lattice
 
-    matrix_cell = openmc.Cell(name="helium gap", fill=helium, region=+fuel_sphere)
-    unit_univ = openmc.Universe(cells=[sphere_cell, matrix_cell])
+    shell_cell = openmc.Cell(
+        name="graphite shell", fill=graphite, region=+fuel_sphere & -pebble_surf
+    )
+    helium_cell = openmc.Cell(name="helium", fill=helium, region=+pebble_surf)
+    unit_univ = openmc.Universe(cells=[sphere_cell, shell_cell, helium_cell])
 
-    gap = 0.4  # cm
-    sphere_pitch = 2 * sphere_radius + gap
-
-    grid = openmc.RectLattice(name="3x3 sphere grid")
-    grid.lower_left = (-1.5 * sphere_pitch, -1.5 * sphere_pitch)
-    grid.pitch = (sphere_pitch, sphere_pitch)
-    grid.universes = [[unit_univ] * 3 for _ in range(3)]
-
-    half = 1.5 * sphere_pitch
+    half = sphere_pitch / 2
     outer_box = openmc.model.RectangularParallelepiped(
-        -half,
-        half,
-        -half,
-        half,
-        -sphere_pitch / 2,
-        sphere_pitch / 2,
-        boundary_type="reflective",
+        -half, half, -half, half, -half, half, boudary_type="reflective"
     )
     outer_region = -outer_box
-    outer_cell = openmc.Cell(name="grid", fill=grid, region=outer_region)
+    outer_cell = openmc.Cell(name="pebble cell", fill=unit_univ, region=outer_region)
 
     geom = openmc.Geometry([outer_cell])
     ################################################################################
@@ -186,6 +173,11 @@ def main():
         settings.particles = particles
         settings.batches = batches
         settings.inactive = inactive
+        settings.temperature = {
+            "default": 1200.0,
+            "method": "nearest",
+            "tolerance": 10.0,
+        }
         settings.source = openmc.IndependentSource(
             space=openmc.stats.Box(box_bb.lower_left, box_bb.upper_right),
             constraints={"fissionable": True},
