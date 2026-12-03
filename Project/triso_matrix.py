@@ -16,6 +16,11 @@ def main():
     RUN_INITIAL_CRITICALITY = True
     RUN_DEPLETION = True
 
+    SEED = int(os.environ.get("SEED", 1))
+    TAG = f"random_seed{SEED}"
+    os.makedirs(TAG, exist_ok=True)
+    os.chdir(TAG)
+
     TOTAL_DAYS = 1304
     TARGET_BURNUP = 160
     POWER_DENSITY = TARGET_BURNUP * 1000 / TOTAL_DAYS
@@ -26,7 +31,7 @@ def main():
     )
 
     INITIAL_SETTINGS = {"particles": 100000, "batches": 500, "inactive": 50}
-    DEPLETION_SETTINGS = {"particles": 20000, "batches": 100, "inactive": 30}
+    DEPLETION_SETTINGS = {"particles": 20000, "batches": 40, "inactive": 10}
 
     ################################################################################
     # Materials
@@ -118,7 +123,7 @@ def main():
 
     print("Packing spheres...")
     centers = openmc.model.pack_spheres(
-        radius=r4, region=-fuel_sphere, num_spheres=N_PARTICLES, seed=1
+        radius=r4, region=-fuel_sphere, num_spheres=N_PARTICLES, seed=SEED
     )
 
     trisos = [openmc.model.TRISO(r4, triso_univ, c) for c in centers]
@@ -144,7 +149,7 @@ def main():
 
     half = sphere_pitch / 2
     outer_box = openmc.model.RectangularParallelepiped(
-        -half, half, -half, half, -half, half, boudary_type="reflective"
+        -half, half, -half, half, -half, half, boundary_type="reflective"
     )
     outer_region = -outer_box
     outer_cell = openmc.Cell(name="pebble cell", fill=unit_univ, region=outer_region)
@@ -154,7 +159,7 @@ def main():
     # Depletion setup
     ################################################################################
     fuel_material.depletable = True
-    fuel_material.volume = 9 * N_PARTICLES * (4 / 3) * np.pi * r0**3
+    fuel_material.volume = N_PARTICLES * (4 / 3) * np.pi * r0**3
     print(f"Total kernal volume: {fuel_material.volume:.2f} cm3")
     print(f"Heavy-metal mass: {fuel_material.fissionable_mass:.2f} g")
     print(
@@ -187,14 +192,14 @@ def main():
         entropy_mesh = openmc.RegularMesh()
         entropy_mesh.lower_left = box_bb.lower_left
         entropy_mesh.upper_right = box_bb.upper_right
-        entropy_mesh.dimension = (9, 9, 3)
+        entropy_mesh.dimension = (8, 8, 8)
         settings.entropy_mesh = entropy_mesh
         return settings
 
     ################################################################################
     # Plots
     ################################################################################
-    width = 3 * sphere_pitch + 0.2
+    width = sphere_pitch + 0.2
     depth = sphere_pitch + 0.2
 
     plot_xy = openmc.SlicePlot()
@@ -242,7 +247,7 @@ def main():
 
         model.deplete(
             timesteps=TIMESTEPS,
-            method="cecm",
+            method="predictor",
             power_density=POWER_DENSITY,
             timestep_units="d",
             directory="depletion",
